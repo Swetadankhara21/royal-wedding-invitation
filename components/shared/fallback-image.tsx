@@ -8,6 +8,7 @@ type FallbackImageProps = {
   alt: string;
   className?: string;
   imageClassName?: string;
+  fitClassName?: string;
   priority?: boolean;
   sizes?: string;
   fill?: boolean;
@@ -20,6 +21,7 @@ export function FallbackImage({
   alt,
   className,
   imageClassName,
+  fitClassName = 'object-cover',
   priority,
   sizes,
   fill,
@@ -77,7 +79,7 @@ export function FallbackImage({
             alt={alt}
             loading={priority ? 'eager' : 'lazy'}
             decoding="async"
-            className={cn('absolute inset-0 h-full w-full object-cover', imageClassName)}
+            className={cn('absolute inset-0 h-full w-full', fitClassName, imageClassName)}
             onError={() => {
               if (index < sources.length - 1) {
                 setIndex((current) => current + 1);
@@ -94,7 +96,7 @@ export function FallbackImage({
             decoding="async"
             width={width}
             height={height}
-            className={cn('h-full w-full object-cover', imageClassName)}
+            className={cn('h-full w-full', fitClassName, imageClassName)}
             onError={() => {
               if (index < sources.length - 1) {
                 setIndex((current) => current + 1);

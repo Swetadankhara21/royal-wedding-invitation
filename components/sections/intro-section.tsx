@@ -62,7 +62,8 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
                 sources={data.intro.ganeshaImage}
                 alt="Lord Ganesha blessing the invitation"
                 className="relative h-[18rem] sm:h-[28rem] lg:h-[32rem]"
-                imageClassName="rounded-[1.35rem] sm:rounded-[1.6rem]"
+                fitClassName="object-contain"
+                imageClassName="rounded-[1.35rem] sm:rounded-[1.6rem] bg-[#140c0b]"
                 priority
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
@@ -129,6 +130,8 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
                       alt={card.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 30vw"
+                      fitClassName="object-contain"
+                      imageClassName="bg-[#140c0b]"
                       priority
                     />
                     <div

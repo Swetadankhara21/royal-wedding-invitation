@@ -51,6 +51,8 @@ export function CoupleSection({ data, onNext }: CoupleSectionProps) {
                       alt={`Wedding couple image ${index + 1}`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
+                      fitClassName="object-contain"
+                      imageClassName="bg-[#120b0a]"
                       priority
                     />
                   </div>

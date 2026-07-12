@@ -79,7 +79,15 @@ export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps
             transition={{ duration: 0.8 }}
           >
             <div className="relative h-[24rem] sm:h-[30rem]">
-              <FallbackImage sources={data.gallery.family} alt="Royal family portrait" fill sizes="(max-width: 1024px) 100vw, 50vw" priority />
+              <FallbackImage
+                sources={data.gallery.family}
+                alt="Royal family portrait"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                fitClassName="object-contain"
+                imageClassName="bg-[#120b0a]"
+                priority
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-center">
                 <p className="font-script text-5xl text-gold">Thank You</p>

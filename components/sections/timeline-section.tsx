@@ -80,7 +80,15 @@ function TimelineCard({ item, index }: { item: WeddingData['timeline'][number]; 
       </div>
       <div className="grid gap-5 overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/5 p-4 shadow-royal backdrop-blur-xl md:grid-cols-[0.85fr_1.15fr] sm:rounded-[2rem]">
         <div className="relative min-h-64 overflow-hidden rounded-[1.35rem] sm:min-h-72 sm:rounded-[1.6rem]">
-          <FallbackImage sources={item.image} alt={item.name} fill sizes="(max-width: 768px) 100vw, 35vw" priority={index < 2} />
+          <FallbackImage
+            sources={item.image}
+            alt={item.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 35vw"
+            fitClassName="object-contain"
+            imageClassName="bg-[#120b0a]"
+            priority={index < 2}
+          />
           <div className={`absolute inset-0 bg-gradient-to-tr ${item.accent}`} />
         </div>
 
