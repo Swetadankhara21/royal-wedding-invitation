@@ -53,6 +53,7 @@ export function CoupleSection({ data, onNext }: CoupleSectionProps) {
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       fitClassName="object-contain"
                       imageClassName="bg-[#120b0a]"
+                      showTint={false}
                       priority
                     />
                   </div>

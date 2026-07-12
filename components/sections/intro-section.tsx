@@ -61,9 +61,10 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
               <FallbackImage
                 sources={data.intro.ganeshaImage}
                 alt="Lord Ganesha blessing the invitation"
-                className="relative h-[18rem] sm:h-[28rem] lg:h-[32rem]"
+                className="relative h-[22rem] sm:h-[30rem] lg:h-[34rem]"
                 fitClassName="object-contain"
                 imageClassName="rounded-[1.35rem] sm:rounded-[1.6rem] bg-[#140c0b]"
+                showTint={false}
                 priority
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
@@ -132,14 +133,10 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
                       sizes="(max-width: 768px) 100vw, 30vw"
                       fitClassName="object-contain"
                       imageClassName="bg-[#140c0b]"
+                      showTint={false}
                       priority
                     />
-                    <div
-                      className={cn(
-                        'absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,248,238,0.18),_transparent_45%),linear-gradient(180deg,_rgba(19,11,10,0.1),_rgba(19,11,10,0.75))]',
-                        card.tone,
-                      )}
-                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                       <div className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-ink/55 px-3 py-1 text-[0.62rem] uppercase tracking-[0.3em] text-gold backdrop-blur-md">
                         {index === 0 ? 'Blessing of Ma Khodiyar' : 'Blessing of Ma Meldi'}

@@ -9,6 +9,7 @@ type FallbackImageProps = {
   className?: string;
   imageClassName?: string;
   fitClassName?: string;
+  showTint?: boolean;
   priority?: boolean;
   sizes?: string;
   fill?: boolean;
@@ -22,6 +23,7 @@ export function FallbackImage({
   className,
   imageClassName,
   fitClassName = 'object-cover',
+  showTint = true,
   priority,
   sizes,
   fill,
@@ -114,7 +116,7 @@ export function FallbackImage({
           className={cn('absolute inset-0 h-full w-full object-cover', imageClassName)}
         />
       )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
+      {showTint ? <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" /> : null}
       <div className="pointer-events-none absolute inset-0 ring-1 ring-white/10" />
     </div>
   );
