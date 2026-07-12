@@ -99,19 +99,19 @@ export const weddingData: WeddingData = {
   music: {
     tracks: {
       intro: {
-        title: 'Vakratunda Mahakaya - Soft Instrumental',
+        title: 'Ganpati - Ritual Instrumental',
         src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
       },
       couple: {
-        title: 'Kesariya - Instrumental',
+        title: 'Bride & Groom - Romantic Instrumental',
         src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
       },
       timeline: {
-        title: 'Shehnai + Santoor Instrumental',
+        title: 'Wedding Functions - Shehnai & Santoor',
         src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
       },
       thanks: {
-        title: 'Perfect - Piano Instrumental',
+        title: 'Thank You - Piano Instrumental',
         src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
       },
     },
