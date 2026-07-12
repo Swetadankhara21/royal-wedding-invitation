@@ -5,7 +5,6 @@ import { motion } from 'framer-motion';
 import { Download, MessageCircle, Phone, Share2, Sparkles, Flame, FlameKindling } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { WeddingData } from '@/data/wedding';
-import { FallbackImage } from '@/components/shared/fallback-image';
 import { SectionHeading } from '@/components/shared/section-heading';
 import { downloadInvitationSvg } from '@/utils/save-invitation';
 import { telLink, whatsappLink } from '@/utils/links';
@@ -70,86 +69,72 @@ export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps
           subtitle="With heartfelt gratitude, we welcome you to be part of our beautiful beginning."
         />
 
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div className="grid gap-6">
           <motion.div
-            className="glass-panel gold-border overflow-hidden rounded-[1.75rem] shadow-royal sm:rounded-[2rem]"
+            className="glass-panel gold-border rounded-[1.75rem] p-6 shadow-royal sm:rounded-[2rem] sm:p-8"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="relative h-[24rem] sm:h-[30rem]">
-              <FallbackImage
-                sources={data.gallery.family}
-                alt="Royal family portrait"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                fitClassName="object-contain"
-                imageClassName="bg-[#120b0a]"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-center">
-                <p className="font-script text-5xl text-gold">Thank You</p>
-                <p className="mt-3 text-sm uppercase tracking-[0.35em] text-cream/80">Your Presence Is Our Greatest Gift</p>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="space-y-5"
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="glass-panel gold-border rounded-[1.75rem] p-5 shadow-royal sm:rounded-[2rem] sm:p-6">
-              <p className="font-display text-xl tracking-[0.16em] text-cream sm:text-2xl">{data.family.name} Welcomes You</p>
-              <p className="mt-3 text-sm leading-7 text-cream/75">
-                We are deeply grateful for your love, presence, and blessings as we begin this cherished journey
-                together.
-              </p>
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                {[
-                  { label: 'Save Invitation', icon: Download, onClick: saveInvitation },
-                  { label: 'Share Invitation', icon: Share2, onClick: shareInvitation },
-                  { label: 'Call Family', icon: Phone, href: telLink(data.family.phoneNumber) },
-                  { label: 'WhatsApp', icon: MessageCircle, href: whatsappLink(data.family.whatsappNumber, `${data.couple.brideName} & ${data.couple.groomName} wedding invitation`) },
-                ].map((action) => {
-                  const Icon = action.icon;
-                    const baseClass =
-                    'inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-4 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-cream transition hover:bg-white/10 sm:px-4 sm:text-xs sm:tracking-[0.22em]';
-
-                  if ('href' in action && action.href) {
-                    return (
-                      <a key={action.label} href={action.href} target={action.label === 'Call Family' ? undefined : '_blank'} rel="noreferrer" className={baseClass}>
-                        <Icon className="h-4 w-4 text-gold" />
-                        {action.label}
-                      </a>
-                    );
-                  }
-
-                  return (
-                    <button key={action.label} type="button" onClick={action.onClick} className={baseClass}>
-                      <Icon className="h-4 w-4 text-gold" />
-                      {action.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="glass-panel rounded-[1.75rem] p-5 text-center shadow-royal sm:rounded-[2rem] sm:p-6">
+            <div className="mx-auto max-w-3xl text-center">
               <div className="flex items-center justify-center gap-2 text-gold">
                 <Flame className="h-4 w-4" />
                 <span className="text-xs uppercase tracking-[0.3em]">Royal Closing</span>
                 <FlameKindling className="h-4 w-4" />
               </div>
-              <p className="mt-4 font-script text-3xl text-gold sm:text-4xl">May your presence bring light, warmth, and blessings.</p>
-              <div className="mt-4 flex items-center justify-center gap-2 text-sm text-cream/70">
+              <p className="mt-4 font-script text-3xl text-gold sm:text-4xl">
+                May your presence bring light, warmth, and blessings.
+              </p>
+              <p className="mt-4 text-sm leading-7 text-cream/75 sm:text-base">
+                {data.family.name} gratefully welcomes you to celebrate this cherished beginning with love and grace.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-cream/70">
                 <Sparkles className="h-4 w-4 text-gold" />
                 {data.couple.weddingDate}
               </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="glass-panel gold-border rounded-[1.75rem] p-5 shadow-royal sm:rounded-[2rem] sm:p-6"
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8 }}
+          >
+            <p className="font-display text-xl tracking-[0.16em] text-cream sm:text-2xl">{data.family.name} Welcomes You</p>
+            <p className="mt-3 text-sm leading-7 text-cream/75">
+              We are deeply grateful for your love, presence, and blessings as we begin this cherished journey
+              together.
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              {[
+                { label: 'Save Invitation', icon: Download, onClick: saveInvitation },
+                { label: 'Share Invitation', icon: Share2, onClick: shareInvitation },
+                { label: 'Call Family', icon: Phone, href: telLink(data.family.phoneNumber) },
+                { label: 'WhatsApp', icon: MessageCircle, href: whatsappLink(data.family.whatsappNumber, `${data.couple.brideName} & ${data.couple.groomName} wedding invitation`) },
+              ].map((action) => {
+                const Icon = action.icon;
+                const baseClass =
+                  'inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-4 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-cream transition hover:bg-white/10 sm:px-4 sm:text-xs sm:tracking-[0.22em]';
+
+                if ('href' in action && action.href) {
+                  return (
+                    <a key={action.label} href={action.href} target={action.label === 'Call Family' ? undefined : '_blank'} rel="noreferrer" className={baseClass}>
+                      <Icon className="h-4 w-4 text-gold" />
+                      {action.label}
+                    </a>
+                  );
+                }
+
+                return (
+                  <button key={action.label} type="button" onClick={action.onClick} className={baseClass}>
+                    <Icon className="h-4 w-4 text-gold" />
+                    {action.label}
+                  </button>
+                );
+              })}
             </div>
           </motion.div>
         </div>

@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { CalendarDays, MapPin, Navigation, Shirt, Sparkles, SunDim, Heart, PartyPopper } from 'lucide-react';
 import { useInView } from 'react-intersection-observer';
 import type { WeddingData } from '@/data/wedding';
-import { FallbackImage } from '@/components/shared/fallback-image';
 import { SectionHeading } from '@/components/shared/section-heading';
 import { MandapIllustration } from '@/components/shared/mandap-illustration';
 import { FlowerRain } from '@/components/shared/flower-rain';
@@ -78,30 +77,26 @@ function TimelineCard({ item, index }: { item: WeddingData['timeline'][number]; 
       <div className="absolute left-0 top-8 flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-maroon/85 text-gold shadow-glow sm:h-12 sm:w-12">
         <Icon className="h-5 w-5" />
       </div>
-      <div className="grid gap-5 overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/5 p-4 shadow-royal backdrop-blur-xl md:grid-cols-[0.85fr_1.15fr] sm:rounded-[2rem]">
-        <div className="relative min-h-64 overflow-hidden rounded-[1.35rem] sm:min-h-72 sm:rounded-[1.6rem]">
-          <FallbackImage
-            sources={item.image}
-            alt={item.name}
-            fill
-            sizes="(max-width: 768px) 100vw, 35vw"
-            fitClassName="object-contain"
-            imageClassName="bg-[#120b0a]"
-            priority={index < 2}
-          />
-          <div className={`absolute inset-0 bg-gradient-to-tr ${item.accent}`} />
-        </div>
-
-        <div className="space-y-4 p-1 sm:p-3">
-          <div className="flex items-center gap-3">
+      <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,_rgba(255,248,238,0.06),_rgba(255,255,255,0.02))] p-4 shadow-royal backdrop-blur-xl sm:rounded-[2rem] sm:p-5">
+        <div className={`rounded-[1.35rem] border border-white/10 bg-[linear-gradient(135deg,_rgba(123,17,19,0.22),_rgba(19,11,10,0.82))] p-4 sm:p-6`}>
+          <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full border border-gold/30 bg-gold/10 px-4 py-1 text-[0.7rem] uppercase tracking-[0.3em] text-gold">
               Function {String(index + 1).padStart(2, '0')}
             </span>
             <span className="text-xs uppercase tracking-[0.3em] text-cream/55">{item.date}</span>
           </div>
 
-          <h3 className="font-display text-2xl tracking-[0.14em] text-cream sm:text-4xl">{item.name}</h3>
-          <p className="text-sm leading-7 text-cream/75">{item.description}</p>
+          <div className="mt-5 grid gap-5 md:grid-cols-[1fr_auto] md:items-start">
+            <div className="space-y-4">
+              <h3 className="font-display text-2xl tracking-[0.14em] text-cream sm:text-4xl">{item.name}</h3>
+              <p className="max-w-2xl text-sm leading-7 text-cream/75">{item.description}</p>
+            </div>
+
+            <div className="rounded-[1.35rem] border border-gold/20 bg-gold/10 px-4 py-3 text-right backdrop-blur-md">
+              <p className="text-[0.62rem] uppercase tracking-[0.35em] text-gold/80">Royal Chapter</p>
+              <p className="mt-1 font-display text-lg tracking-[0.18em] text-cream">{item.venueCity}</p>
+            </div>
+          </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-white/10 bg-ink/45 p-4">
@@ -146,7 +141,7 @@ function TimelineCard({ item, index }: { item: WeddingData['timeline'][number]; 
             href={item.mapLink}
             target="_blank"
             rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gradient-to-r from-gold/90 to-cream/90 px-5 py-3 text-[0.72rem] font-medium text-maroon transition hover:scale-[1.01] sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gradient-to-r from-gold/90 to-cream/90 px-5 py-3 text-[0.72rem] font-medium text-maroon transition hover:scale-[1.01] sm:text-sm"
           >
             <Navigation className="h-4 w-4" />
             Open Google Maps
