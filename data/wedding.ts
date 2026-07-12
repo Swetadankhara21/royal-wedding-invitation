@@ -122,9 +122,11 @@ export const weddingData: WeddingData = {
       'हे गणेश जी, हमारे हर शुभ कार्य में आने वाली बाधाओं को दूर करें और बुद्धि, शांति तथा समृद्धि का आशीर्वाद दें।',
     ganeshaImage: [
       '/wedding/ganpati-bapa.jpg',
+      '/wedding/Ganpati Bappa 🙏.jpg',
     ],
     riddhiSiddhiImage: [
       '/wedding/ganpati-bapa.jpg',
+      '/wedding/Ganpati Bappa 🙏.jpg',
     ],
   },
   blessings: [
@@ -132,7 +134,7 @@ export const weddingData: WeddingData = {
       title: 'Ma Khodiyar',
       image: [
         '/wedding/ma-khodiyar.jpg',
-        'https://images.unsplash.com/photo-1512229423846-ec5f0f5e2f8e?auto=format&fit=crop&w=1200&q=80',
+        '/wedding/Jai Maa Khodiyar – Divine Power and Blessings.jpg',
       ],
       message: 'Ma Khodiyar na aashirvad thi aa navi yatra ma sahas, shanti ane khushi sadaiv bani rahe.',
     },
@@ -140,7 +142,7 @@ export const weddingData: WeddingData = {
       title: 'Ma Meldi',
       image: [
         '/wedding/ma-meldi.jpg',
-        'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=80',
+        '/wedding/New Meldi Ma 8K HD quality photo.jpg',
       ],
       message: 'Ma Meldi na krupa-aashirvad thi ghar ma samruddhi, sakshamta ane lagaatar prem varasato rahe.',
     },
@@ -156,8 +158,8 @@ export const weddingData: WeddingData = {
       mapLink: 'https://www.google.com/maps/search/?api=1&query=Shiv%20Farm%20Surat',
       description: 'The sacred beginning under the golden canopy of blessings.',
       image: [
-        'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1200&q=80',
-        'https://images.pexels.com/photos/1024967/pexels-photo-1024967.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        '/wedding/ganpati-bapa.jpg',
+        '/wedding/1C4A8309.JPG',
       ],
       icon: 'mandap',
       accent: 'from-gold/30 via-maroon/25 to-transparent',
@@ -172,8 +174,8 @@ export const weddingData: WeddingData = {
       mapLink: 'https://www.google.com/maps/search/?api=1&query=Shiv%20Farm%20Surat',
       description: 'A vibrant ritual filled with turmeric, laughter, and bright blessings.',
       image: [
-        'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=80',
-        'https://images.pexels.com/photos/1454360/pexels-photo-1454360.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        '/wedding/ma-meldi.jpg',
+        '/wedding/ma-khodiyar.jpg',
       ],
       icon: 'sun',
       accent: 'from-gold/35 via-amber-200/25 to-transparent',
@@ -188,8 +190,8 @@ export const weddingData: WeddingData = {
       mapLink: 'https://www.google.com/maps/search/?api=1&query=Shiv%20Farm%20Surat',
       description: 'A royal night of music, dandiya, and endless celebration.',
       image: [
-        'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=80',
-        'https://images.pexels.com/photos/3280150/pexels-photo-3280150.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        '/wedding/couple-shweta-jigar.jpg',
+        '/wedding/1C4A8309.JPG',
       ],
       icon: 'sparkles',
       accent: 'from-maroon/45 via-fuchsia-200/15 to-transparent',
@@ -205,8 +207,8 @@ export const weddingData: WeddingData = {
       mapLink: 'https://www.google.com/maps/search/?api=1&query=Shiv%20Farm%20Surat',
       description: 'The sacred union beneath the mandap, wrapped in blessings and celebration.',
       image: [
-        'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80',
-        'https://images.pexels.com/photos/1779413/pexels-photo-1779413.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        '/wedding/1C4A8309.JPG',
+        '/wedding/couple-shweta-jigar.jpg',
       ],
       icon: 'heart',
       accent: 'from-gold/35 via-white/15 to-transparent',
@@ -216,8 +218,10 @@ export const weddingData: WeddingData = {
   gallery: {
     couple: [
       '/wedding/couple-shweta-jigar.jpg',
+      '/wedding/1C4A8309.JPG',
     ],
     family: [
+      '/wedding/1C4A8309.JPG',
       '/wedding/couple-shweta-jigar.jpg',
     ],
   },

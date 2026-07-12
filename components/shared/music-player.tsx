@@ -24,6 +24,13 @@ const STORAGE_KEYS = {
 const TARGET_VOLUME = 0.65;
 const FADE_MS = 1500;
 
+type AmbientSynth = {
+  context: AudioContext;
+  master: GainNode;
+  oscillators: OscillatorNode[];
+  lfo: OscillatorNode;
+};
+
 async function fadeVolume(audio: HTMLAudioElement, from: number, to: number, durationMs: number, tokenRef: { current: number }, token: number) {
   return new Promise<void>((resolve) => {
     const startedAt = performance.now();
@@ -49,6 +56,64 @@ async function fadeVolume(audio: HTMLAudioElement, from: number, to: number, dur
   });
 }
 
+async function fadeGain(gain: GainNode, from: number, to: number, durationMs: number) {
+  return new Promise<void>((resolve) => {
+    const startedAt = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startedAt) / durationMs);
+      gain.gain.value = from + (to - from) * progress;
+
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+        return;
+      }
+
+      resolve();
+    };
+
+    requestAnimationFrame(tick);
+  });
+}
+
+function createAmbientSynth(): AmbientSynth | null {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
+  const AudioContextClass = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+
+  if (!AudioContextClass) {
+    return null;
+  }
+
+  const context = new AudioContextClass();
+  const master = context.createGain();
+  master.gain.value = 0;
+  master.connect(context.destination);
+
+  const oscillators = [196, 247, 294].map((frequency, index) => {
+    const oscillator = context.createOscillator();
+    oscillator.type = index === 1 ? 'triangle' : 'sine';
+    oscillator.frequency.value = frequency;
+    const voiceGain = context.createGain();
+    voiceGain.gain.value = index === 1 ? 0.06 : 0.045;
+    oscillator.connect(voiceGain).connect(master);
+    oscillator.start();
+    return oscillator;
+  });
+
+  const lfo = context.createOscillator();
+  lfo.type = 'sine';
+  lfo.frequency.value = 0.12;
+  const lfoGain = context.createGain();
+  lfoGain.gain.value = 0.028;
+  lfo.connect(lfoGain).connect(master.gain);
+  lfo.start();
+
+  return { context, master, oscillators, lfo };
+}
+
 export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: MusicPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -57,6 +122,7 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
   const [nowPlaying, setNowPlaying] = useState(tracks[activeTrackId]?.title ?? '');
   const audioMapRef = useRef<Record<string, HTMLAudioElement>>({});
   const activeAudioRef = useRef<HTMLAudioElement | null>(null);
+  const synthRef = useRef<AmbientSynth | null>(null);
   const transitionTokenRef = useRef(0);
   const mountedRef = useRef(false);
   const playingRef = useRef(false);
@@ -65,6 +131,57 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
   const userPausedRef = useRef(false);
 
   const orderedTracks = useMemo(() => Object.entries(tracks), [tracks]);
+
+  const stopSynth = async () => {
+    const synth = synthRef.current;
+    if (!synth) {
+      return;
+    }
+
+    await fadeGain(synth.master, synth.master.gain.value, 0, 280);
+    synth.oscillators.forEach((oscillator) => {
+      try {
+        oscillator.stop();
+      } catch {
+        // Already stopped.
+      }
+    });
+
+    try {
+      synth.lfo.stop();
+    } catch {
+      // Already stopped.
+    }
+
+    await synth.context.close().catch(() => undefined);
+    synthRef.current = null;
+  };
+
+  const startSynth = async () => {
+    if (!synthRef.current) {
+      const synth = createAmbientSynth();
+      if (!synth) {
+        throw new Error('Web Audio API unavailable');
+      }
+      synthRef.current = synth;
+    }
+
+    const synth = synthRef.current;
+    if (!synth) {
+      throw new Error('Unable to create ambient synth');
+    }
+
+    if (synth.context.state === 'suspended') {
+      await synth.context.resume().catch(() => undefined);
+    }
+
+    await fadeGain(synth.master, synth.master.gain.value, mutedRef.current ? 0 : 0.06, 480);
+    playingRef.current = true;
+    enabledRef.current = true;
+    setIsPlaying(true);
+    setInteracted(true);
+    setNowPlaying('Ambient Wedding Score');
+  };
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -106,6 +223,8 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
     orderedTracks.forEach(([trackId, track]) => {
       const audio = new Audio(track.src);
       audio.preload = 'auto';
+      audio.crossOrigin = 'anonymous';
+      audio.setAttribute('playsinline', 'true');
       audio.volume = 0;
       audio.load();
       audioMap[trackId] = audio;
@@ -172,6 +291,7 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
       }
 
       try {
+        await stopSynth();
         await nextAudio.play();
         if (transitionTokenRef.current !== token) {
           return;
@@ -182,14 +302,19 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
         if (transitionTokenRef.current !== token) {
           return;
         }
-      playingRef.current = true;
-      setIsPlaying(true);
-      userPausedRef.current = false;
-    } catch {
-      playingRef.current = false;
-      setIsPlaying(false);
-    }
-  };
+
+        playingRef.current = true;
+        setIsPlaying(true);
+        userPausedRef.current = false;
+      } catch {
+        try {
+          await startSynth();
+        } catch {
+          playingRef.current = false;
+          setIsPlaying(false);
+        }
+      }
+    };
 
     void switchTrack();
   }, [activeTrackId, audioReady, interacted, tracks]);
@@ -203,6 +328,7 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
         audio.pause();
         audio.currentTime = 0;
       });
+      void stopSynth();
     };
   }, []);
 
@@ -237,6 +363,7 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
   };
 
   const startAudio = async () => {
+    await stopSynth();
     const audio = ensureCurrentAudio();
     if (!audio) {
       return;
@@ -263,13 +390,19 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
       enabledRef.current = true;
       setIsPlaying(true);
       setInteracted(true);
+      setNowPlaying(tracks[activeTrackId]?.title ?? nowPlaying);
     } catch {
-      playingRef.current = false;
-      setIsPlaying(false);
+      try {
+        await startSynth();
+      } catch {
+        playingRef.current = false;
+        setIsPlaying(false);
+      }
     }
   };
 
   const pauseAudio = async () => {
+    await stopSynth();
     const audio = activeAudioRef.current;
     if (!audio) {
       setIsPlaying(false);

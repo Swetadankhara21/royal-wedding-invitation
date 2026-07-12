@@ -30,7 +30,19 @@ export function FallbackImage({
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState(false);
 
-  const src = sources[index] ?? initialSource;
+  const normalizeSrc = (value: string) => {
+    if (!value) {
+      return value;
+    }
+
+    if (value.startsWith('data:') || value.startsWith('blob:')) {
+      return value;
+    }
+
+    return encodeURI(value);
+  };
+
+  const src = normalizeSrc(sources[index] ?? initialSource);
   const fallbackArt =
     'data:image/svg+xml;charset=UTF-8,' +
     encodeURIComponent(`
@@ -57,7 +69,7 @@ export function FallbackImage({
     `);
 
   return (
-    <div className={cn('relative overflow-hidden', className)}>
+    <div className={cn('relative overflow-hidden', fill ? 'h-full w-full' : '', className)}>
       {src && !failed ? (
         fill ? (
           <img

@@ -47,7 +47,7 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
         <SectionHeading
           label="Welcome"
           title="Shweta & Jigar"
-          subtitle="A warm invitation wrapped in devotion, family, and royal celebration."
+          subtitle="A royal invitation shaped by devotion, family warmth, and cinematic Indian elegance."
         />
 
         <div className="grid gap-5 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
@@ -92,8 +92,8 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
               <p className="font-script text-3xl text-gold sm:text-4xl">Royal Invitation</p>
               <h3 className="mt-2 font-display text-2xl tracking-[0.14em] text-cream sm:text-3xl">Blessed Beginnings</h3>
               <p className="mt-4 text-sm leading-7 text-cream/75 sm:text-base">
-                This opening section now behaves like a proper mobile hero: image first, clear text, and no cropped
-                swiper frames.
+                A cinematic entrance with visible local artwork, glowing depth, and a layout that feels curated
+                rather than boxed in.
               </p>
 
               <div className="mt-5 grid grid-cols-2 gap-3">
@@ -123,16 +123,27 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
                   animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                   transition={{ duration: 0.7, delay: 0.15 + index * 0.08 }}
                 >
-                  <div className="relative h-44 sm:h-52">
+                  <div className="relative min-h-60 sm:min-h-[18rem]">
                     <FallbackImage
                       sources={index === 0 ? data.blessings[0].image : data.blessings[1].image}
                       alt={card.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 30vw"
+                      priority
                     />
-                    <div className={cn('absolute inset-0 bg-gradient-to-tr', card.tone)} />
-                    <div className="absolute inset-x-0 bottom-0 p-4">
-                      <p className="font-script text-3xl text-gold">{card.title}</p>
+                    <div
+                      className={cn(
+                        'absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,248,238,0.18),_transparent_45%),linear-gradient(180deg,_rgba(19,11,10,0.1),_rgba(19,11,10,0.75))]',
+                        card.tone,
+                      )}
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                      <div className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-ink/55 px-3 py-1 text-[0.62rem] uppercase tracking-[0.3em] text-gold backdrop-blur-md">
+                        {index === 0 ? 'Blessing of Ma Khodiyar' : 'Blessing of Ma Meldi'}
+                      </div>
+                      <p className="mt-3 font-script text-3xl text-cream drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+                        {card.title}
+                      </p>
                     </div>
                   </div>
                 </motion.article>

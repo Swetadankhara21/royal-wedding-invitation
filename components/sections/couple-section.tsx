@@ -51,7 +51,7 @@ export function CoupleSection({ data, onNext }: CoupleSectionProps) {
                       alt={`Wedding couple image ${index + 1}`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      priority={index === 0}
+                      priority
                     />
                   </div>
                 </SwiperSlide>
