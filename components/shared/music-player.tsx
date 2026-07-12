@@ -1,9 +1,8 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Music2, Pause, Play, Volume2, VolumeOff } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { cn } from '@/utils/class-name';
 
 type Track = {
   title: string;
@@ -442,35 +441,36 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
   };
 
   const currentTitle = tracks[activeTrackId]?.title ?? nowPlaying;
+  const bars = [10, 15, 8, 13];
 
   return (
     <>
       <motion.div
-      className="fixed bottom-24 right-3 z-50 w-[15rem] max-w-[calc(100vw-1.5rem)] sm:bottom-4 sm:right-4 sm:w-[17rem]"
+        className="fixed bottom-3 right-3 z-50 w-[11.75rem] max-w-[calc(100vw-1.5rem)] sm:bottom-4 sm:right-4 sm:w-[14rem]"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <div className="glass-panel shadow-royal rounded-[1.5rem] border border-white/10 px-4 py-3 backdrop-blur-xl">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold/15 text-gold">
-              <Music2 className="h-4 w-4" />
+        <div className="glass-panel shadow-royal rounded-[1.2rem] border border-white/10 px-3 py-2.5 backdrop-blur-xl sm:rounded-[1.35rem] sm:px-3.5 sm:py-3">
+          <div className="flex items-start gap-2.5">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold sm:h-9 sm:w-9">
+              <Music2 className="h-3.5 w-3.5" />
             </div>
-            <div className="min-w-0">
-              <p className="text-[0.62rem] uppercase tracking-[0.3em] text-cream/55">Now Playing</p>
-              <p className="truncate text-sm font-medium text-cream">{currentTitle}</p>
-              <p className="truncate text-[0.65rem] uppercase tracking-[0.2em] text-cream/50">{activeSectionLabel}</p>
+            <div className="min-w-0 flex-1">
+              <p className="text-[0.55rem] uppercase tracking-[0.32em] text-cream/45">Now Playing</p>
+              <p className="truncate text-[0.78rem] font-semibold leading-5 text-cream">{currentTitle}</p>
+              <p className="truncate text-[0.55rem] uppercase tracking-[0.18em] text-cream/45">{activeSectionLabel}</p>
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between gap-3">
+          <div className="mt-2.5 flex items-center justify-between gap-2">
             <div className="flex items-end gap-1">
-              {[12, 18, 10, 16, 8].map((height, index) => (
+              {bars.map((height, index) => (
                 <motion.span
                   key={index}
-                  className="w-1 rounded-full bg-gold"
+                  className="w-0.5 rounded-full bg-gold sm:w-1"
                   animate={
                     isPlaying
                       ? {
-                          height: [height, height + 10, height + 3, height + 14],
+                          height: [height, height + 8, height + 3, height + 10],
                           opacity: [0.5, 1, 0.7, 1],
                         }
                       : { height, opacity: 0.35 }
@@ -480,43 +480,33 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
                 />
               ))}
             </div>
-            <div className="text-[0.62rem] uppercase tracking-[0.28em] text-cream/50">
-              {isMuted ? 'Muted' : isPlaying ? 'Playing' : 'Paused'}
+            <div className="text-[0.55rem] uppercase tracking-[0.24em] text-cream/45">
+              {isMuted ? 'Muted' : isPlaying ? 'Live' : 'Idle'}
             </div>
+          </div>
+          <div className="mt-2 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                void handlePlayPause();
+              }}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gold/15 px-2.5 py-2 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-cream transition hover:bg-gold/25"
+            >
+              {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+              <span>{isPlaying ? 'Pause' : 'Play'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleMute}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cream transition hover:bg-white/10"
+              aria-label={isMuted ? 'Unmute music' : 'Mute music'}
+            >
+              {isMuted ? <VolumeOff className="h-3.5 w-3.5 text-gold" /> : <Volume2 className="h-3.5 w-3.5 text-gold" />}
+            </button>
           </div>
         </div>
       </motion.div>
-
-      <div className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 sm:bottom-4">
-        <motion.div
-          className={cn(
-            'glass-panel shadow-royal flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 backdrop-blur-xl',
-            isPlaying ? 'bg-maroon/70' : 'bg-ink/80',
-          )}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <button
-            type="button"
-            onClick={() => {
-              void handlePlayPause();
-            }}
-            className="inline-flex items-center gap-2 rounded-full bg-gold/15 px-4 py-3 text-sm font-medium text-cream transition hover:bg-gold/25"
-          >
-            {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            <span className="hidden sm:inline">{isPlaying ? 'Pause' : 'Play'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleMute}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-cream transition hover:bg-white/10"
-          >
-            {isMuted ? <VolumeOff className="h-4 w-4 text-gold" /> : <Volume2 className="h-4 w-4 text-gold" />}
-            <span className="hidden sm:inline">{isMuted ? 'Unmute' : 'Mute'}</span>
-          </button>
-        </motion.div>
-      </div>
     </>
   );
 }
