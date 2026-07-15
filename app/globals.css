@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Manrope:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,6 +6,10 @@
 
 :root {
   color-scheme: dark;
+  --wedding-gold: #d4af37;
+  --wedding-maroon: #7b1113;
+  --wedding-cream: #fff6ea;
+  --wedding-ink: #120908;
 }
 
 html {
@@ -15,9 +19,9 @@ html {
 body {
   @apply bg-ink font-body text-cream antialiased;
   background:
-    radial-gradient(circle at top, rgba(212, 175, 55, 0.18), transparent 28%),
-    radial-gradient(circle at bottom right, rgba(123, 17, 19, 0.28), transparent 24%),
-    linear-gradient(180deg, #3b2418 0%, #130b0a 36%, #1d1110 100%);
+    radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.22), transparent 30%),
+    radial-gradient(circle at 90% 100%, rgba(123, 17, 19, 0.34), transparent 28%),
+    linear-gradient(180deg, #2a1612 0%, #120908 42%, #1c100e 100%);
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
 }
@@ -160,7 +164,7 @@ body {
 @media (max-width: 640px) {
   body {
     background:
-      radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 30%),
-      linear-gradient(180deg, #351b17 0%, #130b0a 42%, #1a1010 100%);
+      radial-gradient(circle at top, rgba(212, 175, 55, 0.18), transparent 32%),
+      linear-gradient(180deg, #2a1411 0%, #120908 45%, #1a100e 100%);
   }
 }

@@ -35,19 +35,19 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
   }, []);
 
   return (
-    <div className="relative min-h-[100svh] overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.16),_transparent_26%),linear-gradient(180deg,_#28110f_0%,_#130b0a_58%,_#1a1010_100%)] px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
+    <div className="relative min-h-[100svh] overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.2),_transparent_28%),radial-gradient(circle_at_bottom_left,_rgba(123,17,19,0.35),_transparent_35%),linear-gradient(180deg,_#2c1210_0%,_#120908_55%,_#1f100e_100%)] px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
       <PetalField count={12} />
-      <div className="absolute inset-0 hero-grid opacity-20" />
-      <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-gold/10 to-transparent" />
+      <div className="absolute inset-0 hero-grid opacity-15" />
+      <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-gold/12 to-transparent" />
       <div className="absolute left-1/2 top-10 h-44 w-44 -translate-x-1/2 rounded-full bg-gold/15 blur-[120px]" />
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-6 sm:gap-8">
         <AnimatedOm />
 
         <SectionHeading
-          label="Welcome"
-          title="Shweta & Jigar"
-          subtitle="A royal invitation shaped by devotion, family warmth, and cinematic Indian elegance."
+          label="With Divine Blessings"
+          title={`${data.couple.brideName} & ${data.couple.groomName}`}
+          subtitle={`${data.couple.brideFullName} · ${data.couple.groomFullName}`}
         />
 
         <div className="grid gap-5 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
@@ -90,12 +90,13 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
           >
-            <div className="glass-panel gold-border rounded-[1.75rem] p-5 shadow-royal sm:rounded-[2rem] sm:p-6">
-              <p className="font-script text-3xl text-gold sm:text-4xl">Royal Invitation</p>
-              <h3 className="mt-2 font-display text-2xl tracking-[0.14em] text-cream sm:text-3xl">Blessed Beginnings</h3>
+            <div className="gold-border rounded-[1.75rem] border border-gold/25 bg-[linear-gradient(165deg,rgba(255,248,238,0.1),rgba(19,11,10,0.55))] p-5 shadow-royal sm:rounded-[2rem] sm:p-6">
+              <p className="font-script text-3xl text-gold sm:text-4xl">Lagna Patrika</p>
+              <h3 className="mt-2 font-display text-2xl tracking-[0.14em] text-cream sm:text-3xl">Shubh Vivah</h3>
               <p className="mt-4 text-sm leading-7 text-cream/75 sm:text-base">
-                A cinematic entrance with visible local artwork, glowing depth, and a layout that feels curated
-                rather than boxed in.
+                {data.family.name} cordially invites you to celebrate the wedding of their beloved daughter
+                {' '}{data.couple.brideName} with {data.couple.groomName}, under the blessings of Ma Khodiyar
+                and Ma Meldi.
               </p>
 
               <div className="mt-5 grid grid-cols-2 gap-3">

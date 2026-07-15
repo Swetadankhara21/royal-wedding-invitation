@@ -13,6 +13,7 @@ type MusicPlayerProps = {
   tracks: Record<string, Track>;
   activeTrackId: string;
   activeSectionLabel: string;
+  autoStartToken?: number;
 };
 
 const STORAGE_KEYS = {
@@ -20,17 +21,17 @@ const STORAGE_KEYS = {
   muted: 'royal-wedding-music-muted',
 };
 
-const TARGET_VOLUME = 0.65;
-const FADE_MS = 1500;
+const TARGET_VOLUME = 0.62;
+const FADE_MS = 700;
 
-type AmbientSynth = {
-  context: AudioContext;
-  master: GainNode;
-  oscillators: OscillatorNode[];
-  lfo: OscillatorNode;
-};
-
-async function fadeVolume(audio: HTMLAudioElement, from: number, to: number, durationMs: number, tokenRef: { current: number }, token: number) {
+async function fadeVolume(
+  audio: HTMLAudioElement,
+  from: number,
+  to: number,
+  durationMs: number,
+  tokenRef: { current: number },
+  token: number,
+) {
   return new Promise<void>((resolve) => {
     const startedAt = performance.now();
 
@@ -55,73 +56,14 @@ async function fadeVolume(audio: HTMLAudioElement, from: number, to: number, dur
   });
 }
 
-async function fadeGain(gain: GainNode, from: number, to: number, durationMs: number) {
-  return new Promise<void>((resolve) => {
-    const startedAt = performance.now();
-
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - startedAt) / durationMs);
-      gain.gain.value = from + (to - from) * progress;
-
-      if (progress < 1) {
-        requestAnimationFrame(tick);
-        return;
-      }
-
-      resolve();
-    };
-
-    requestAnimationFrame(tick);
-  });
-}
-
-function createAmbientSynth(): AmbientSynth | null {
-  if (typeof window === 'undefined') {
-    return null;
-  }
-
-  const AudioContextClass = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-
-  if (!AudioContextClass) {
-    return null;
-  }
-
-  const context = new AudioContextClass();
-  const master = context.createGain();
-  master.gain.value = 0;
-  master.connect(context.destination);
-
-  const oscillators = [196, 247, 294].map((frequency, index) => {
-    const oscillator = context.createOscillator();
-    oscillator.type = index === 1 ? 'triangle' : 'sine';
-    oscillator.frequency.value = frequency;
-    const voiceGain = context.createGain();
-    voiceGain.gain.value = index === 1 ? 0.06 : 0.045;
-    oscillator.connect(voiceGain).connect(master);
-    oscillator.start();
-    return oscillator;
-  });
-
-  const lfo = context.createOscillator();
-  lfo.type = 'sine';
-  lfo.frequency.value = 0.12;
-  const lfoGain = context.createGain();
-  lfoGain.gain.value = 0.028;
-  lfo.connect(lfoGain).connect(master.gain);
-  lfo.start();
-
-  return { context, master, oscillators, lfo };
-}
-
-export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: MusicPlayerProps) {
+export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel, autoStartToken = 0 }: MusicPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [audioReady, setAudioReady] = useState(false);
-  const [interacted, setInteracted] = useState(false);
   const [nowPlaying, setNowPlaying] = useState(tracks[activeTrackId]?.title ?? '');
   const audioMapRef = useRef<Record<string, HTMLAudioElement>>({});
   const activeAudioRef = useRef<HTMLAudioElement | null>(null);
-  const synthRef = useRef<AmbientSynth | null>(null);
+  const activeTrackIdRef = useRef(activeTrackId);
   const transitionTokenRef = useRef(0);
   const mountedRef = useRef(false);
   const playingRef = useRef(false);
@@ -131,56 +73,9 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
 
   const orderedTracks = useMemo(() => Object.entries(tracks), [tracks]);
 
-  const stopSynth = async () => {
-    const synth = synthRef.current;
-    if (!synth) {
-      return;
-    }
-
-    await fadeGain(synth.master, synth.master.gain.value, 0, 280);
-    synth.oscillators.forEach((oscillator) => {
-      try {
-        oscillator.stop();
-      } catch {
-        // Already stopped.
-      }
-    });
-
-    try {
-      synth.lfo.stop();
-    } catch {
-      // Already stopped.
-    }
-
-    await synth.context.close().catch(() => undefined);
-    synthRef.current = null;
-  };
-
-  const startSynth = async () => {
-    if (!synthRef.current) {
-      const synth = createAmbientSynth();
-      if (!synth) {
-        throw new Error('Web Audio API unavailable');
-      }
-      synthRef.current = synth;
-    }
-
-    const synth = synthRef.current;
-    if (!synth) {
-      throw new Error('Unable to create ambient synth');
-    }
-
-    if (synth.context.state === 'suspended') {
-      await synth.context.resume().catch(() => undefined);
-    }
-
-    await fadeGain(synth.master, synth.master.gain.value, mutedRef.current ? 0 : 0.06, 480);
-    playingRef.current = true;
-    enabledRef.current = true;
-    setIsPlaying(true);
-    setInteracted(true);
-    setNowPlaying('Ambient Wedding Score');
-  };
+  useEffect(() => {
+    activeTrackIdRef.current = activeTrackId;
+  }, [activeTrackId]);
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -188,32 +83,9 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
     }
 
     mutedRef.current = window.localStorage.getItem(STORAGE_KEYS.muted) === 'true';
-    enabledRef.current = window.localStorage.getItem(STORAGE_KEYS.enabled) === 'true';
+    enabledRef.current = window.localStorage.getItem(STORAGE_KEYS.enabled) !== 'false';
     userPausedRef.current = false;
     setIsMuted(mutedRef.current);
-    setIsPlaying(enabledRef.current);
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-
-    const markInteraction = () => {
-      setInteracted(true);
-    };
-
-    window.addEventListener('pointerdown', markInteraction, { passive: true });
-    window.addEventListener('touchstart', markInteraction, { passive: true });
-    window.addEventListener('keydown', markInteraction);
-    window.addEventListener('wheel', markInteraction, { passive: true });
-
-    return () => {
-      window.removeEventListener('pointerdown', markInteraction);
-      window.removeEventListener('touchstart', markInteraction);
-      window.removeEventListener('keydown', markInteraction);
-      window.removeEventListener('wheel', markInteraction);
-    };
   }, []);
 
   useEffect(() => {
@@ -222,7 +94,7 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
     orderedTracks.forEach(([trackId, track]) => {
       const audio = new Audio(track.src);
       audio.preload = 'auto';
-      audio.crossOrigin = 'anonymous';
+      audio.loop = true;
       audio.setAttribute('playsinline', 'true');
       audio.volume = 0;
       audio.load();
@@ -235,62 +107,45 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
     return () => {
       Object.values(audioMap).forEach((audio) => {
         audio.pause();
-        audio.src = '';
+        audio.removeAttribute('src');
+        audio.load();
       });
     };
   }, [orderedTracks]);
 
-  useEffect(() => {
-    if (!audioReady || !tracks[activeTrackId]) {
-      return;
-    }
-
-    setNowPlaying(tracks[activeTrackId].title);
-
-    const currentAudio = activeAudioRef.current;
-    const nextAudio = audioMapRef.current[activeTrackId];
-
-    if (!nextAudio) {
-      return;
-    }
-
-    const shouldAutoStart = enabledRef.current || (interacted && !userPausedRef.current) || playingRef.current;
-
-    if (currentAudio === nextAudio) {
-      if (shouldAutoStart && nextAudio.paused) {
-        void startAudio();
-      }
+  const playTrack = async (trackId: string, forceRestart = false) => {
+    const nextAudio = audioMapRef.current[trackId];
+    const track = tracks[trackId];
+    if (!nextAudio || !track) {
       return;
     }
 
     const token = transitionTokenRef.current + 1;
     transitionTokenRef.current = token;
 
-    const switchTrack = async () => {
-      if (currentAudio && !currentAudio.paused) {
-        const currentStart = currentAudio.volume || TARGET_VOLUME;
-        await fadeVolume(currentAudio, currentStart, 0, FADE_MS, transitionTokenRef, token);
-        if (transitionTokenRef.current !== token) {
-          return;
-        }
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-      } else if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-      }
+    const currentAudio = activeAudioRef.current;
 
-      activeAudioRef.current = nextAudio;
-      nextAudio.pause();
-      nextAudio.currentTime = 0;
-      nextAudio.volume = 0;
-
-      if (!shouldAutoStart) {
+    if (currentAudio && currentAudio !== nextAudio && !currentAudio.paused) {
+      const currentStart = currentAudio.volume || TARGET_VOLUME;
+      await fadeVolume(currentAudio, currentStart, 0, FADE_MS, transitionTokenRef, token);
+      if (transitionTokenRef.current !== token) {
         return;
       }
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    } else if (currentAudio && currentAudio !== nextAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    }
 
+    activeAudioRef.current = nextAudio;
+    setNowPlaying(track.title);
+
+    if (forceRestart || nextAudio.paused) {
       try {
-        await stopSynth();
+        nextAudio.pause();
+        nextAudio.currentTime = 0;
+        nextAudio.volume = 0;
         await nextAudio.play();
         if (transitionTokenRef.current !== token) {
           return;
@@ -303,20 +158,54 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
         }
 
         playingRef.current = true;
-        setIsPlaying(true);
+        enabledRef.current = true;
         userPausedRef.current = false;
+        setIsPlaying(true);
+        window.localStorage.setItem(STORAGE_KEYS.enabled, 'true');
       } catch {
-        try {
-          await startSynth();
-        } catch {
-          playingRef.current = false;
-          setIsPlaying(false);
-        }
+        playingRef.current = false;
+        setIsPlaying(false);
       }
-    };
+      return;
+    }
 
-    void switchTrack();
-  }, [activeTrackId, audioReady, interacted, tracks]);
+    nextAudio.volume = mutedRef.current ? 0 : TARGET_VOLUME;
+    playingRef.current = true;
+    setIsPlaying(true);
+  };
+
+  useEffect(() => {
+    if (!audioReady || !tracks[activeTrackId]) {
+      return;
+    }
+
+    setNowPlaying(tracks[activeTrackId].title);
+
+    const shouldAutoStart = enabledRef.current && !userPausedRef.current;
+    if (!shouldAutoStart) {
+      const current = activeAudioRef.current;
+      if (current && current !== audioMapRef.current[activeTrackId]) {
+        current.pause();
+        current.currentTime = 0;
+        activeAudioRef.current = audioMapRef.current[activeTrackId] ?? null;
+      }
+      return;
+    }
+
+    void playTrack(activeTrackId, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTrackId, audioReady]);
+
+  useEffect(() => {
+    if (!audioReady || autoStartToken <= 0 || userPausedRef.current) {
+      return;
+    }
+
+    enabledRef.current = true;
+    window.localStorage.setItem(STORAGE_KEYS.enabled, 'true');
+    void playTrack(activeTrackIdRef.current, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStartToken, audioReady]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -327,7 +216,6 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
         audio.pause();
         audio.currentTime = 0;
       });
-      void stopSynth();
     };
   }, []);
 
@@ -335,7 +223,7 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
     if (!mountedRef.current) {
       return;
     }
-    window.localStorage.setItem(STORAGE_KEYS.enabled, String(isPlaying));
+    window.localStorage.setItem(STORAGE_KEYS.enabled, String(isPlaying || enabledRef.current));
     playingRef.current = isPlaying;
   }, [isPlaying]);
 
@@ -346,94 +234,34 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
     window.localStorage.setItem(STORAGE_KEYS.muted, String(isMuted));
     mutedRef.current = isMuted;
     const currentAudio = activeAudioRef.current;
-    if (currentAudio) {
-      currentAudio.volume = isMuted || !isPlaying ? 0 : TARGET_VOLUME;
+    if (currentAudio && isPlaying) {
+      currentAudio.volume = isMuted ? 0 : TARGET_VOLUME;
     }
   }, [isMuted, isPlaying]);
 
-  const ensureCurrentAudio = () => {
-    const audio = audioMapRef.current[activeTrackId];
-    if (!audio) {
-      return null;
-    }
-    activeAudioRef.current = audio;
-    setNowPlaying(tracks[activeTrackId]?.title ?? '');
-    return audio;
-  };
-
-  const startAudio = async () => {
-    await stopSynth();
-    const audio = ensureCurrentAudio();
-    if (!audio) {
-      return;
-    }
-
-    const token = transitionTokenRef.current + 1;
-    transitionTokenRef.current = token;
-
-    try {
-      audio.pause();
-      audio.currentTime = 0;
-      audio.volume = 0;
-      await audio.play();
-      if (transitionTokenRef.current !== token) {
-        return;
-      }
-
-      await fadeVolume(audio, 0, mutedRef.current ? 0 : TARGET_VOLUME, FADE_MS, transitionTokenRef, token);
-      if (transitionTokenRef.current !== token) {
-        return;
-      }
-
-      playingRef.current = true;
-      enabledRef.current = true;
-      setIsPlaying(true);
-      setInteracted(true);
-      setNowPlaying(tracks[activeTrackId]?.title ?? nowPlaying);
-    } catch {
-      try {
-        await startSynth();
-      } catch {
-        playingRef.current = false;
-        setIsPlaying(false);
-      }
-    }
-  };
-
-  const pauseAudio = async () => {
-    await stopSynth();
-    const audio = activeAudioRef.current;
-    if (!audio) {
-      setIsPlaying(false);
-      playingRef.current = false;
-      return;
-    }
-
-    const token = transitionTokenRef.current + 1;
-    transitionTokenRef.current = token;
-    const currentVolume = audio.volume || TARGET_VOLUME;
-    await fadeVolume(audio, currentVolume, 0, FADE_MS, transitionTokenRef, token);
-    if (transitionTokenRef.current !== token) {
-      return;
-    }
-
-    audio.pause();
-    audio.currentTime = 0;
-    playingRef.current = false;
-    userPausedRef.current = true;
-    setIsPlaying(false);
-  };
-
   const handlePlayPause = async () => {
     if (isPlaying) {
-      await pauseAudio();
+      const audio = activeAudioRef.current ?? audioMapRef.current[activeTrackId];
+      if (audio) {
+        const token = transitionTokenRef.current + 1;
+        transitionTokenRef.current = token;
+        await fadeVolume(audio, audio.volume || TARGET_VOLUME, 0, FADE_MS, transitionTokenRef, token);
+        if (transitionTokenRef.current === token) {
+          audio.pause();
+        }
+      }
+      playingRef.current = false;
+      enabledRef.current = false;
+      userPausedRef.current = true;
+      setIsPlaying(false);
+      window.localStorage.setItem(STORAGE_KEYS.enabled, 'false');
       return;
     }
 
-    window.localStorage.setItem(STORAGE_KEYS.enabled, 'true');
-    enabledRef.current = true;
     userPausedRef.current = false;
-    await startAudio();
+    enabledRef.current = true;
+    window.localStorage.setItem(STORAGE_KEYS.enabled, 'true');
+    await playTrack(activeTrackId, true);
   };
 
   const toggleMute = () => {
@@ -444,69 +272,67 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel }: Music
   const bars = [10, 15, 8, 13];
 
   return (
-    <>
-      <motion.div
-        className="fixed bottom-3 right-3 z-50 w-[11.75rem] max-w-[calc(100vw-1.5rem)] sm:bottom-4 sm:right-4 sm:w-[14rem]"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        <div className="glass-panel shadow-royal rounded-[1.2rem] border border-white/10 px-3 py-2.5 backdrop-blur-xl sm:rounded-[1.35rem] sm:px-3.5 sm:py-3">
-          <div className="flex items-start gap-2.5">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold sm:h-9 sm:w-9">
-              <Music2 className="h-3.5 w-3.5" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-[0.55rem] uppercase tracking-[0.32em] text-cream/45">Now Playing</p>
-              <p className="truncate text-[0.78rem] font-semibold leading-5 text-cream">{currentTitle}</p>
-              <p className="truncate text-[0.55rem] uppercase tracking-[0.18em] text-cream/45">{activeSectionLabel}</p>
-            </div>
+    <motion.div
+      className="fixed bottom-24 right-3 z-50 w-[11.75rem] max-w-[calc(100vw-1.5rem)] sm:bottom-4 sm:right-4 sm:w-[14rem]"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
+      <div className="glass-panel shadow-royal rounded-[1.2rem] border border-gold/20 px-3 py-2.5 backdrop-blur-xl sm:rounded-[1.35rem] sm:px-3.5 sm:py-3">
+        <div className="flex items-start gap-2.5">
+          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold sm:h-9 sm:w-9">
+            <Music2 className="h-3.5 w-3.5" />
           </div>
-          <div className="mt-2.5 flex items-center justify-between gap-2">
-            <div className="flex items-end gap-1">
-              {bars.map((height, index) => (
-                <motion.span
-                  key={index}
-                  className="w-0.5 rounded-full bg-gold sm:w-1"
-                  animate={
-                    isPlaying
-                      ? {
-                          height: [height, height + 8, height + 3, height + 10],
-                          opacity: [0.5, 1, 0.7, 1],
-                        }
-                      : { height, opacity: 0.35 }
-                  }
-                  transition={{ duration: 1.1 + index * 0.1, repeat: Infinity, ease: 'easeInOut' }}
-                  style={{ height }}
-                />
-              ))}
-            </div>
-            <div className="text-[0.55rem] uppercase tracking-[0.24em] text-cream/45">
-              {isMuted ? 'Muted' : isPlaying ? 'Live' : 'Idle'}
-            </div>
-          </div>
-          <div className="mt-2 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                void handlePlayPause();
-              }}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gold/15 px-2.5 py-2 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-cream transition hover:bg-gold/25"
-            >
-              {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              <span>{isPlaying ? 'Pause' : 'Play'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleMute}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cream transition hover:bg-white/10"
-              aria-label={isMuted ? 'Unmute music' : 'Mute music'}
-            >
-              {isMuted ? <VolumeOff className="h-3.5 w-3.5 text-gold" /> : <Volume2 className="h-3.5 w-3.5 text-gold" />}
-            </button>
+          <div className="min-w-0 flex-1">
+            <p className="text-[0.55rem] uppercase tracking-[0.32em] text-cream/45">Now Playing</p>
+            <p className="truncate text-[0.78rem] font-semibold leading-5 text-cream">{currentTitle}</p>
+            <p className="truncate text-[0.55rem] uppercase tracking-[0.18em] text-cream/45">{activeSectionLabel}</p>
           </div>
         </div>
-      </motion.div>
-    </>
+        <div className="mt-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-end gap-1">
+            {bars.map((height, index) => (
+              <motion.span
+                key={index}
+                className="w-0.5 rounded-full bg-gold sm:w-1"
+                animate={
+                  isPlaying
+                    ? {
+                        height: [height, height + 8, height + 3, height + 10],
+                        opacity: [0.5, 1, 0.7, 1],
+                      }
+                    : { height, opacity: 0.35 }
+                }
+                transition={{ duration: 1.1 + index * 0.1, repeat: Infinity, ease: 'easeInOut' }}
+                style={{ height }}
+              />
+            ))}
+          </div>
+          <div className="text-[0.55rem] uppercase tracking-[0.24em] text-cream/45">
+            {isMuted ? 'Muted' : isPlaying ? 'Live' : 'Idle'}
+          </div>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              void handlePlayPause();
+            }}
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gold/15 px-2.5 py-2 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-cream transition hover:bg-gold/25"
+          >
+            {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            <span>{isPlaying ? 'Pause' : 'Play'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleMute}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cream transition hover:bg-white/10"
+            aria-label={isMuted ? 'Unmute music' : 'Mute music'}
+          >
+            {isMuted ? <VolumeOff className="h-3.5 w-3.5 text-gold" /> : <Volume2 className="h-3.5 w-3.5 text-gold" />}
+          </button>
+        </div>
+      </div>
+    </motion.div>
   );
 }

@@ -87,7 +87,10 @@ export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps
                 May your presence bring light, warmth, and blessings.
               </p>
               <p className="mt-4 text-sm leading-7 text-cream/75 sm:text-base">
-                {data.family.name} gratefully welcomes you to celebrate this cherished beginning with love and grace.
+                {data.couple.brideFullName} &amp; {data.couple.groomFullName} gratefully welcome your love and blessings.
+              </p>
+              <p className="mt-3 text-sm leading-7 text-cream/65">
+                With warm regards — {data.family.brideFather} &amp; {data.family.brideMother}
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-cream/70">
                 <Sparkles className="h-4 w-4 text-gold" />
@@ -105,8 +108,8 @@ export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps
           >
             <p className="font-display text-xl tracking-[0.16em] text-cream sm:text-2xl">{data.family.name} Welcomes You</p>
             <p className="mt-3 text-sm leading-7 text-cream/75">
-              We are deeply grateful for your love, presence, and blessings as we begin this cherished journey
-              together.
+              We are deeply grateful for your love, presence, and blessings as {data.couple.brideName} and{' '}
+              {data.couple.groomName} begin this cherished journey together.
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3">
               {[

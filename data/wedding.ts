@@ -23,6 +23,8 @@ export type WeddingData = {
   couple: {
     brideName: string;
     groomName: string;
+    brideFullName: string;
+    groomFullName: string;
     weddingDate: string;
     weddingDateISO: string;
     tagline: string;
@@ -31,6 +33,8 @@ export type WeddingData = {
     name: string;
     phoneNumber: string;
     whatsappNumber: string;
+    brideFather: string;
+    brideMother: string;
   };
   venue: {
     name: string;
@@ -81,6 +85,8 @@ export const weddingData: WeddingData = {
   couple: {
     brideName: 'Shweta',
     groomName: 'Jigar',
+    brideFullName: 'Shweta Jitubhai Dankhara',
+    groomFullName: 'Jigarkumar Tulsibhai Golakiya',
     weddingDate: '24 November 2026',
     weddingDateISO: '2026-11-24T17:00:00+05:30',
     tagline: 'Two Souls, One Sacred Promise',
@@ -89,6 +95,8 @@ export const weddingData: WeddingData = {
     name: 'Dankhara Family',
     phoneNumber: '+91 98765 43210',
     whatsappNumber: '919876543210',
+    brideFather: 'Jitubhai Nagjibhai Dankhara',
+    brideMother: 'Hiraben Jitubhai Dankhara',
   },
   venue: {
     name: 'Shiv Farm',
@@ -99,20 +107,20 @@ export const weddingData: WeddingData = {
   music: {
     tracks: {
       intro: {
-        title: 'Ganpati - Ritual Instrumental',
-        src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+        title: 'Vakratunda Mahakaya – Soft Instrumental',
+        src: '/music/intro-ganesh.mp3?v=inst3',
       },
       couple: {
-        title: 'Bride & Groom - Romantic Instrumental',
-        src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+        title: 'Kesariya Instrumental',
+        src: '/music/couple-romance.mp3?v=inst3',
       },
       timeline: {
-        title: 'Wedding Functions - Shehnai & Santoor',
-        src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+        title: 'Shehnai + Santoor Instrumental',
+        src: '/music/timeline-celebration.mp3?v=inst3',
       },
       thanks: {
-        title: 'Thank You - Piano Instrumental',
-        src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+        title: 'Perfect Piano Instrumental',
+        src: '/music/thanks-blessing.mp3?v=inst3',
       },
     },
   },
@@ -227,8 +235,8 @@ export const weddingData: WeddingData = {
   },
   brand: {
     invitationTitle: 'Shweta and Jigar Wedding Invitation',
-    seoTitle: 'Shweta and Jigar Wedding Invitation | Luxury Digital Invite',
+    seoTitle: 'Shweta & Jigar Wedding Invitation | Dankhara × Golakiya',
     seoDescription:
-      'A cinematic royal Indian wedding invitation with animated blessings, elegant timing, premium mobile-first layout, and complete editable wedding details for Shweta and Jigar.',
+      'Digital wedding invitation for Shweta Jitubhai Dankhara and Jigarkumar Tulsibhai Golakiya — with blessings, functions, and music for every step.',
   },
 };

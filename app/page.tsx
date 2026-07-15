@@ -25,6 +25,7 @@ const sectionIds = ['intro', 'couple', 'timeline', 'thanks'] as const;
 export default function Page() {
   const [loading, setLoading] = useState(true);
   const [activeStep, setActiveStep] = useState(0);
+  const [musicToken, setMusicToken] = useState(0);
   const mouse = useMousePosition();
   const sectionRefs = useRef<Array<HTMLElement | null>>([]);
 
@@ -34,13 +35,6 @@ export default function Page() {
       document.body.style.overflow = '';
     };
   }, [loading]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setLoading(false);
-    }, 2600);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (!loading) {
@@ -61,7 +55,7 @@ export default function Page() {
     const observer = new IntersectionObserver(
       (entries) => {
         const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.6)
+          .filter((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.45)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
         const topEntry = visibleEntries[0];
@@ -74,12 +68,18 @@ export default function Page() {
           setActiveStep(index);
         }
       },
-      { threshold: [0.6] },
+      { threshold: [0.45, 0.6, 0.75] },
     );
 
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, [loading]);
+
+  const enterInvitation = () => {
+    window.localStorage.setItem('royal-wedding-music-enabled', 'true');
+    setMusicToken((value) => value + 1);
+    setLoading(false);
+  };
 
   const setStep = (nextStep: number) => {
     const clamped = Math.max(0, Math.min(nextStep, steps.length - 1));
@@ -108,7 +108,7 @@ export default function Page() {
             type="button"
             onClick={() => setStep(index)}
             className={cn(
-              'group flex items-center gap-3 rounded-full border px-3 py-2 text-left text-xs uppercase tracking-[0.3em] transition-all',
+              'pointer-events-auto group flex items-center gap-3 rounded-full border px-3 py-2 text-left text-xs uppercase tracking-[0.3em] transition-all',
               activeStep === index ? 'border-gold/50 bg-gold/15 text-gold' : 'border-white/10 bg-white/5 text-cream/60 hover:text-cream',
             )}
           >
@@ -118,60 +118,87 @@ export default function Page() {
         ))}
       </div>
 
-      <div className="pointer-events-none fixed right-4 top-4 z-40 hidden items-center gap-3 rounded-full border border-white/10 bg-ink/60 px-4 py-2 text-xs uppercase tracking-[0.35em] text-cream/70 backdrop-blur-md sm:flex">
+      <div className="pointer-events-none fixed right-4 top-4 z-40 hidden items-center gap-3 rounded-full border border-gold/20 bg-ink/70 px-4 py-2 text-xs uppercase tracking-[0.35em] text-cream/80 backdrop-blur-md sm:flex">
         <Sparkles className="h-4 w-4 text-gold" />
         Shweta + Jigar
       </div>
 
       <motion.div
-        className="pointer-events-none fixed bottom-28 left-6 z-30 text-gold/80"
+        className="pointer-events-none fixed bottom-28 left-6 z-30 text-gold/70"
         animate={{ y: [0, -10, 0], rotate: [0, 4, 0] }}
         transition={{ duration: 6, repeat: Infinity }}
       >
         <Flower2 className="h-10 w-10" />
       </motion.div>
 
-      <AnimatePresence mode="wait">{loading ? <LoadingScreen key="loading" /> : null}</AnimatePresence>
+      <AnimatePresence mode="wait">{loading ? <LoadingScreen key="loading" onEnter={enterInvitation} /> : null}</AnimatePresence>
 
-      <div className="scroll-snap-container relative">
-        <div ref={(el) => { sectionRefs.current[0] = el; }} className="scroll-snap-section">
-          {sectionNodes[0]}
+      {!loading ? (
+        <div className="scroll-snap-container relative">
+          <div
+            ref={(el) => {
+              sectionRefs.current[0] = el;
+            }}
+            className="scroll-snap-section"
+          >
+            {sectionNodes[0]}
+          </div>
+          <div
+            ref={(el) => {
+              sectionRefs.current[1] = el;
+            }}
+            className="scroll-snap-section"
+          >
+            {sectionNodes[1]}
+          </div>
+          <div
+            ref={(el) => {
+              sectionRefs.current[2] = el;
+            }}
+            className="scroll-snap-section"
+          >
+            {sectionNodes[2]}
+          </div>
+          <div
+            ref={(el) => {
+              sectionRefs.current[3] = el;
+            }}
+            className="scroll-snap-section"
+          >
+            {sectionNodes[3]}
+          </div>
         </div>
-        <div ref={(el) => { sectionRefs.current[1] = el; }} className="scroll-snap-section">
-          {sectionNodes[1]}
-        </div>
-        <div ref={(el) => { sectionRefs.current[2] = el; }} className="scroll-snap-section">
-          {sectionNodes[2]}
-        </div>
-        <div ref={(el) => { sectionRefs.current[3] = el; }} className="scroll-snap-section">
-          {sectionNodes[3]}
-        </div>
-      </div>
+      ) : null}
 
-      <div className="fixed inset-x-3 bottom-3 z-40 lg:hidden">
-        <div className="glass-panel shadow-royal grid grid-cols-4 gap-2 rounded-3xl border border-white/10 p-2 backdrop-blur-xl">
-          {steps.map((step, index) => (
-            <button
-              key={step.id}
-              type="button"
-              onClick={() => setStep(index)}
-              className={cn(
-                'flex min-h-14 flex-col items-center justify-center rounded-2xl px-2 py-2 text-center text-[0.62rem] uppercase tracking-[0.22em] transition',
-                activeStep === index ? 'bg-gold text-maroon' : 'bg-white/5 text-cream/70',
-              )}
-            >
-              <span className={cn('mb-1 h-2 w-2 rounded-full', activeStep === index ? 'bg-maroon' : 'bg-gold/60')} />
-              <span>{step.title}</span>
-            </button>
-          ))}
+      {!loading ? (
+        <div className="fixed inset-x-3 bottom-3 z-40 lg:hidden">
+          <div className="glass-panel shadow-royal grid grid-cols-4 gap-2 rounded-3xl border border-gold/20 p-2 backdrop-blur-xl">
+            {steps.map((step, index) => (
+              <button
+                key={step.id}
+                type="button"
+                onClick={() => setStep(index)}
+                className={cn(
+                  'flex min-h-14 flex-col items-center justify-center rounded-2xl px-2 py-2 text-center text-[0.62rem] uppercase tracking-[0.22em] transition',
+                  activeStep === index ? 'bg-gold text-maroon' : 'bg-white/5 text-cream/70',
+                )}
+              >
+                <span className={cn('mb-1 h-2 w-2 rounded-full', activeStep === index ? 'bg-maroon' : 'bg-gold/60')} />
+                <span>{step.title}</span>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : null}
 
-      <MusicPlayer
-        tracks={weddingData.music.tracks}
-        activeTrackId={sectionIds[activeStep]}
-        activeSectionLabel={steps[activeStep]?.title ?? 'Blessings'}
-      />
+      {!loading ? (
+        <MusicPlayer
+          tracks={weddingData.music.tracks}
+          activeTrackId={sectionIds[activeStep]}
+          activeSectionLabel={steps[activeStep]?.title ?? 'Blessings'}
+          autoStartToken={musicToken}
+        />
+      ) : null}
     </main>
   );
 }

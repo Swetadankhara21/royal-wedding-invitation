@@ -61,9 +61,9 @@ const config: Config = {
           'radial-gradient(circle at 25% 20%, rgba(212,175,55,0.16) 0 1px, transparent 1px 100%), radial-gradient(circle at 75% 80%, rgba(255,255,255,0.08) 0 1px, transparent 1px 100%)',
       },
       fontFamily: {
-        display: ['Cinzel', 'serif'],
+        display: ['Cormorant Garamond', 'Georgia', 'serif'],
         script: ['Great Vibes', 'cursive'],
-        body: ['Poppins', 'sans-serif'],
+        body: ['Manrope', 'sans-serif'],
       },
     },
   },

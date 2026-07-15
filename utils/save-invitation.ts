@@ -23,8 +23,10 @@ export function downloadInvitationSvg(data: WeddingData) {
     <rect x="90" y="90" width="1220" height="1820" rx="48" fill="none" stroke="#D4AF37" stroke-width="4"/>
     <rect x="120" y="120" width="1160" height="1760" rx="36" fill="rgba(255,248,238,0.06)" stroke="rgba(255,248,238,0.15)"/>
     <text x="700" y="250" text-anchor="middle" fill="#FFF8EE" font-size="70" font-family="Georgia, serif">॥ श्री गणेशाय नमः ॥</text>
-    <text x="700" y="430" text-anchor="middle" fill="#D4AF37" font-size="86" font-family="Georgia, serif">${data.couple.brideName} &amp; ${data.couple.groomName}</text>
-    <text x="700" y="520" text-anchor="middle" fill="#FFF8EE" font-size="30" font-family="Arial, sans-serif">${data.couple.tagline}</text>
+    <text x="700" y="400" text-anchor="middle" fill="#D4AF37" font-size="78" font-family="Georgia, serif">${data.couple.brideName} &amp; ${data.couple.groomName}</text>
+    <text x="700" y="470" text-anchor="middle" fill="#FFF8EE" font-size="26" font-family="Arial, sans-serif">${data.couple.brideFullName}</text>
+    <text x="700" y="510" text-anchor="middle" fill="#FFF8EE" font-size="26" font-family="Arial, sans-serif">${data.couple.groomFullName}</text>
+    <text x="700" y="580" text-anchor="middle" fill="#F7E8BC" font-size="22" font-family="Arial, sans-serif">D/o ${data.family.brideFather} &amp; ${data.family.brideMother}</text>
     <text x="700" y="660" text-anchor="middle" fill="#FFF8EE" font-size="28" font-family="Arial, sans-serif">${data.family.name}</text>
     <text x="700" y="720" text-anchor="middle" fill="#D4AF37" font-size="38" font-family="Arial, sans-serif">${data.couple.weddingDate}</text>
     <text x="700" y="800" text-anchor="middle" fill="#FFF8EE" font-size="24" font-family="Arial, sans-serif">${data.venue.fullAddress}</text>
