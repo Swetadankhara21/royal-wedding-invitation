@@ -5,7 +5,6 @@ import { CalendarDays, MapPin, Navigation, Shirt, Sparkles, SunDim, Heart, Party
 import { useInView } from 'react-intersection-observer';
 import type { WeddingData } from '@/data/wedding';
 import { SectionHeading } from '@/components/shared/section-heading';
-import { MandapIllustration } from '@/components/shared/mandap-illustration';
 import { FlowerRain } from '@/components/shared/flower-rain';
 
 type TimelineSectionProps = {
@@ -148,12 +147,6 @@ function TimelineCard({ item, index }: { item: WeddingData['timeline'][number]; 
           </a>
         </div>
       </div>
-
-      {item.icon === 'heart' ? (
-        <div className="mt-2">
-          <MandapIllustration />
-        </div>
-      ) : null}
     </motion.article>
   );
 }

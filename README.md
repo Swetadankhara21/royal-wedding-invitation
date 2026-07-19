@@ -5,7 +5,7 @@ Luxury, mobile-first Indian wedding invitation built with Next.js 15, TypeScript
 ## Features
 
 - Royal Indian wedding visual language with gold, maroon, cream, and dark brown
-- Loading screen with `।। श्री गणेशाय नमः ।।`
+- Loading screen with `॥ શ્રી ગણેશાય નમઃ ॥`
 - Step-based cinematic invitation flow
 - Music play/pause with remote audio fallback and synthesized ambience fallback
 - Animated couple section with countdown timer

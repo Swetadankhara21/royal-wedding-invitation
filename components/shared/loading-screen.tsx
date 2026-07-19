@@ -35,7 +35,7 @@ export function LoadingScreen({ onEnter }: LoadingScreenProps) {
           animate={{ opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 2.5, repeat: Infinity }}
         >
-          ॥ श्री गणेशाय नमः ॥
+          ॥ શ્રી ગણેશાય નમઃ ॥
         </motion.p>
         <div>
           <p className="font-display text-2xl tracking-[0.22em] text-cream sm:text-3xl">Shweta &amp; Jigar</p>

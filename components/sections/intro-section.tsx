@@ -1,13 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, CalendarDays, Heart, Sparkles, MapPin } from 'lucide-react';
 import { AnimatedOm } from '@/components/shared/animated-om';
 import { FallbackImage } from '@/components/shared/fallback-image';
 import { PetalField } from '@/components/shared/petal-field';
 import { SectionHeading } from '@/components/shared/section-heading';
-import { cn } from '@/utils/class-name';
 import type { WeddingData } from '@/data/wedding';
 
 type IntroSectionProps = {
@@ -15,25 +13,7 @@ type IntroSectionProps = {
   onNext: () => void;
 };
 
-const blessingCards = [
-  {
-    title: 'Ma Khodiyar',
-    tone: 'from-gold/20 via-amber-200/10 to-transparent',
-  },
-  {
-    title: 'Ma Meldi',
-    tone: 'from-maroon/20 via-fuchsia-200/10 to-transparent',
-  },
-] as const;
-
 export function IntroSection({ data, onNext }: IntroSectionProps) {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 700);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   return (
     <div className="relative min-h-[100svh] overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.2),_transparent_28%),radial-gradient(circle_at_bottom_left,_rgba(123,17,19,0.35),_transparent_35%),linear-gradient(180deg,_#2c1210_0%,_#120908_55%,_#1f100e_100%)] px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
       <PetalField count={12} />
@@ -57,13 +37,12 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="relative overflow-hidden rounded-[1.35rem] sm:rounded-[1.6rem]">
+            <div className="relative h-[22rem] overflow-hidden rounded-[1.35rem] sm:h-[30rem] sm:rounded-[1.6rem] lg:h-[34rem]">
               <FallbackImage
                 sources={data.intro.ganeshaImage}
                 alt="Lord Ganesha blessing the invitation"
-                className="relative h-[22rem] sm:h-[30rem] lg:h-[34rem]"
-                fitClassName="object-contain"
-                imageClassName="rounded-[1.35rem] sm:rounded-[1.6rem] bg-[#140c0b]"
+                fitClassName="object-cover object-center"
+                imageClassName="rounded-[1.35rem] sm:rounded-[1.6rem]"
                 showTint={false}
                 priority
                 fill
@@ -76,16 +55,14 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
                   <span className="text-[0.62rem] uppercase tracking-[0.35em] sm:text-xs">Shubh Aarambh</span>
                   <Sparkles className="h-4 w-4" />
                 </div>
-                <p className="mt-2 text-center font-display text-lg tracking-[0.22em] text-cream sm:text-xl">
-                  श्री गणेशाय नमः
-                </p>
+                <p className="mt-2 text-center font-display text-lg tracking-[0.22em] text-cream sm:text-xl">શ્રી ગણેશાય નમઃ</p>
                 <p className="mt-2 text-center text-sm leading-7 text-cream/80 sm:text-base">{data.intro.shloka}</p>
               </div>
             </div>
           </motion.section>
 
           <motion.div
-            className={cn('space-y-4 sm:space-y-5', ready ? 'opacity-100' : 'opacity-0')}
+            className="space-y-4 sm:space-y-5"
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
@@ -94,9 +71,9 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
               <p className="font-script text-3xl text-gold sm:text-4xl">Lagna Patrika</p>
               <h3 className="mt-2 font-display text-2xl tracking-[0.14em] text-cream sm:text-3xl">Shubh Vivah</h3>
               <p className="mt-4 text-sm leading-7 text-cream/75 sm:text-base">
-                {data.family.name} cordially invites you to celebrate the wedding of their beloved daughter
-                {' '}{data.couple.brideName} with {data.couple.groomName}, under the blessings of Ma Khodiyar
-                and Ma Meldi.
+                {data.family.name} cordially invites you to celebrate the wedding of their beloved daughter{' '}
+                {data.couple.brideName} with {data.couple.groomName}, under the blessings of Ma Khodiyar and Ma
+                Meldi.
               </p>
 
               <div className="mt-5 grid grid-cols-2 gap-3">
@@ -117,35 +94,29 @@ export function IntroSection({ data, onNext }: IntroSectionProps) {
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              {blessingCards.map((card, index) => (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {data.blessings.map((blessing, index) => (
                 <motion.article
-                  key={card.title}
-                  className="glass-panel gold-border overflow-hidden rounded-[1.5rem] shadow-royal"
+                  key={blessing.title}
+                  className="relative w-full overflow-hidden"
                   initial={{ opacity: 0, y: 18 }}
-                  animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.15 + index * 0.08 }}
                 >
-                  <div className="relative min-h-60 sm:min-h-[18rem]">
-                    <FallbackImage
-                      sources={index === 0 ? data.blessings[0].image : data.blessings[1].image}
-                      alt={card.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 30vw"
-                      fitClassName="object-contain"
-                      imageClassName="bg-[#140c0b]"
-                      showTint={false}
-                      priority
-                    />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                      <div className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-ink/55 px-3 py-1 text-[0.62rem] uppercase tracking-[0.3em] text-gold backdrop-blur-md">
-                        {index === 0 ? 'Blessing of Ma Khodiyar' : 'Blessing of Ma Meldi'}
-                      </div>
-                      <p className="mt-3 font-script text-3xl text-cream drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
-                        {card.title}
-                      </p>
-                    </div>
+                  <img
+                    src={blessing.image[0]}
+                    alt={blessing.title}
+                    loading="eager"
+                    decoding="async"
+                    className="block h-auto w-full"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent px-3 pb-4 pt-16">
+                    <p className="text-[0.58rem] uppercase tracking-[0.3em] text-gold">
+                      {index === 0 ? 'Blessing of Ma Khodiyar' : 'Blessing of Ma Meldi'}
+                    </p>
+                    <p className="mt-1 font-script text-3xl text-cream drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+                      {blessing.title}
+                    </p>
                   </div>
                 </motion.article>
               ))}
