@@ -96,11 +96,12 @@ body {
   clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%);
 }
 
-/* A row of gold "scallops" cut from a bar, matching the card's scalloped foil edge. */
-.scalloped-edge {
-  position: relative;
-}
-
+/* A row of gold "scallops" cut from a bar, matching the card's scalloped foil edge.
+   Deliberately no `position` here: its one caller (the loading screen) is already
+   `fixed`, and unconditionally setting `position: relative` on this class previously
+   overrode that (same specificity, declared later in the cascade) — silently
+   demoting the loading screen from a real fixed overlay to an in-flow block sized to
+   its own content, which let the fixed nav rail show through underneath it. */
 .scalloped-edge::after {
   content: '';
   position: absolute;

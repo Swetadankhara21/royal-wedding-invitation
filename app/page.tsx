@@ -101,35 +101,41 @@ export default function Page() {
         style={{ left: mouse.x, top: mouse.y }}
       />
 
-      <div className="pointer-events-none fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 lg:flex">
-        {steps.map((step, index) => (
-          <button
-            key={step.id}
-            type="button"
-            onClick={() => setStep(index)}
-            className={cn(
-              'pointer-events-auto group flex items-center gap-3 rounded-full border px-3 py-2 text-left text-xs uppercase tracking-[0.02em] transition-all',
-              activeStep === index ? 'border-gold/50 bg-gold/15 text-maroon' : 'border-maroon/15 bg-white/60 text-ink-light/55 hover:text-ink-light',
-            )}
-          >
-            <span className={cn('h-2.5 w-2.5 rounded-full transition', activeStep === index ? 'bg-gold shadow-glow' : 'bg-maroon/25')} />
-            <span>{step.title}</span>
-          </button>
-        ))}
-      </div>
+      {!loading ? (
+        <div className="pointer-events-none fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 lg:flex">
+          {steps.map((step, index) => (
+            <button
+              key={step.id}
+              type="button"
+              onClick={() => setStep(index)}
+              className={cn(
+                'pointer-events-auto group flex items-center gap-3 rounded-full border px-3 py-2 text-left text-xs uppercase tracking-[0.02em] transition-all',
+                activeStep === index ? 'border-gold/50 bg-gold/15 text-maroon' : 'border-maroon/15 bg-white/60 text-ink-light/55 hover:text-ink-light',
+              )}
+            >
+              <span className={cn('h-2.5 w-2.5 rounded-full transition', activeStep === index ? 'bg-gold shadow-glow' : 'bg-maroon/25')} />
+              <span>{step.title}</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
 
-      <div className="pointer-events-none fixed right-4 top-4 z-40 hidden items-center gap-3 rounded-full border border-gold/30 bg-white/70 px-4 py-2 text-xs uppercase tracking-[0.02em] text-maroon backdrop-blur-md sm:flex">
-        <Sparkles className="h-4 w-4 text-gold" />
-        શ્વેતા + જીગર
-      </div>
+      {!loading ? (
+        <div className="pointer-events-none fixed right-4 top-4 z-40 hidden items-center gap-3 rounded-full border border-gold/30 bg-white/70 px-4 py-2 text-xs uppercase tracking-[0.02em] text-maroon backdrop-blur-md sm:flex">
+          <Sparkles className="h-4 w-4 text-gold" />
+          શ્વેતા + જીગર
+        </div>
+      ) : null}
 
-      <motion.div
-        className="pointer-events-none fixed bottom-28 left-6 z-30 text-gold/70"
-        animate={{ y: [0, -10, 0], rotate: [0, 4, 0] }}
-        transition={{ duration: 6, repeat: Infinity }}
-      >
-        <Flower2 className="h-10 w-10" />
-      </motion.div>
+      {!loading ? (
+        <motion.div
+          className="pointer-events-none fixed bottom-28 left-6 z-30 text-gold/70"
+          animate={{ y: [0, -10, 0], rotate: [0, 4, 0] }}
+          transition={{ duration: 6, repeat: Infinity }}
+        >
+          <Flower2 className="h-10 w-10" />
+        </motion.div>
+      ) : null}
 
       <AnimatePresence mode="wait">{loading ? <LoadingScreen key="loading" onEnter={enterInvitation} /> : null}</AnimatePresence>
 
