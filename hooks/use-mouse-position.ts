@@ -16,6 +16,12 @@ export function useMousePosition() {
   const [position, setPosition] = useState<MousePosition>(defaultPosition);
 
   useEffect(() => {
+    // The cursor-glow effect this hook drives is desktop-only (hidden below lg via CSS),
+    // so skip attaching listeners entirely on touch/coarse-pointer devices.
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
+
     const onMove = (event: MouseEvent) => {
       setPosition({
         x: event.clientX,

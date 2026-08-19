@@ -1,22 +1,28 @@
 'use client';
 
+import type { Ref } from 'react';
 import Confetti from 'react-confetti';
 import { motion } from 'framer-motion';
 import { Download, MessageCircle, Phone, Share2, Sparkles, Flame, FlameKindling } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { WeddingData } from '@/data/wedding';
+import { PeacockMotif } from '@/components/shared/peacock-motif';
 import { SectionHeading } from '@/components/shared/section-heading';
+import { StepShell } from '@/components/sections/step-shell';
 import { downloadInvitationSvg } from '@/utils/save-invitation';
 import { telLink, whatsappLink } from '@/utils/links';
 import { useMounted } from '@/hooks/use-mounted';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
 type ThankYouSectionProps = {
   data: WeddingData;
   isActive?: boolean;
+  ref?: Ref<HTMLElement>;
 };
 
-export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps) {
+export function ThankYouSection({ data, isActive = false, ref }: ThankYouSectionProps) {
   const mounted = useMounted();
+  const reducedMotion = useReducedMotion();
   const [size, setSize] = useState({ width: 1200, height: 900 });
 
   useEffect(() => {
@@ -31,7 +37,7 @@ export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps
   const shareInvitation = async () => {
     const shareData = {
       title: data.brand.invitationTitle,
-      text: `${data.couple.brideName} & ${data.couple.groomName} invite you to ${data.couple.weddingDate} at ${data.venue.fullAddress}.`,
+      text: `${data.couple.brideName} અને ${data.couple.groomName} તમને ${data.couple.weddingDate} ના રોજ ${data.venue.fullAddress} ખાતે આમંત્રણ આપે છે.`,
       url: window.location.href,
     };
 
@@ -44,29 +50,40 @@ export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps
   };
 
   return (
-    <div className="relative min-h-[100svh] px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
-      {mounted && isActive ? (
+    <StepShell ref={ref}>
+      {mounted && isActive && !reducedMotion ? (
         <Confetti width={size.width} height={size.height} numberOfPieces={size.width < 768 ? 40 : 80} recycle={false} gravity={0.18} />
       ) : null}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.18),_transparent_26%),linear-gradient(180deg,_rgba(123,17,19,0.94),_rgba(19,11,10,1))]" />
-      <div className="absolute inset-0 royal-pattern opacity-25" />
       <motion.div
         className="pointer-events-none absolute left-6 top-10 h-16 w-16 rounded-full bg-gold/30 blur-2xl"
-        animate={isActive ? { scale: [1, 1.25, 1], opacity: [0.35, 0.7, 0.35] } : { opacity: 0.18 }}
-        transition={{ duration: 2.8, repeat: Infinity }}
+        animate={
+          reducedMotion
+            ? { opacity: isActive ? 0.5 : 0.18 }
+            : isActive
+              ? { scale: [1, 1.25, 1], opacity: [0.35, 0.7, 0.35] }
+              : { opacity: 0.18 }
+        }
+        transition={reducedMotion ? { duration: 0 } : { duration: 2.8, repeat: Infinity }}
       />
       <motion.div
-        className="pointer-events-none absolute right-8 top-24 h-20 w-20 rounded-full bg-cream/25 blur-3xl"
-        animate={isActive ? { scale: [1, 1.18, 1], opacity: [0.25, 0.6, 0.25] } : { opacity: 0.12 }}
-        transition={{ duration: 3.2, repeat: Infinity, delay: 0.2 }}
+        className="pointer-events-none absolute right-8 top-24 h-20 w-20 rounded-full bg-rose/30 blur-3xl"
+        animate={
+          reducedMotion
+            ? { opacity: isActive ? 0.4 : 0.12 }
+            : isActive
+              ? { scale: [1, 1.18, 1], opacity: [0.25, 0.6, 0.25] }
+              : { opacity: 0.12 }
+        }
+        transition={reducedMotion ? { duration: 0 } : { duration: 3.2, repeat: Infinity, delay: 0.2 }}
       />
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-gold/10 to-transparent" />
+      <PeacockMotif flip className="pointer-events-none absolute left-2 top-2 hidden h-24 w-24 text-maroon opacity-80 sm:block md:h-28 md:w-28" />
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-8">
         <SectionHeading
-          label="Thank You"
-          title="A Royal Farewell"
-          subtitle="With heartfelt gratitude, we welcome you to be part of our beautiful beginning."
+          label="આભાર"
+          title="શાહી વિદાય"
+          subtitle="હૃદયપૂર્વક આભાર સાથે, અમે તમને અમારી સુંદર શરૂઆતનો ભાગ બનવા આવકારીએ છીએ."
         />
 
         <div className="grid gap-6">
@@ -78,21 +95,21 @@ export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps
             transition={{ duration: 0.8 }}
           >
             <div className="mx-auto max-w-3xl text-center">
-              <div className="flex items-center justify-center gap-2 text-gold">
-                <Flame className="h-4 w-4" />
-                <span className="text-xs uppercase tracking-[0.3em]">Royal Closing</span>
-                <FlameKindling className="h-4 w-4" />
+              <div className="flex items-center justify-center gap-2">
+                <Flame className="h-4 w-4 text-gold" />
+                <span className="text-xs uppercase tracking-[0.02em] text-maroon">શાહી સમાપન</span>
+                <FlameKindling className="h-4 w-4 text-gold" />
               </div>
-              <p className="mt-4 font-script text-3xl text-gold sm:text-4xl">
-                May your presence bring light, warmth, and blessings.
+              <p className="mt-4 font-script text-3xl text-maroon sm:text-4xl">
+                તમારી હાજરી પ્રકાશ, હૂંફ અને આશીર્વાદ લાવે.
               </p>
-              <p className="mt-4 text-sm leading-7 text-cream/75 sm:text-base">
-                {data.couple.brideFullName} &amp; {data.couple.groomFullName} gratefully welcome your love and blessings.
+              <p className="mt-4 text-sm leading-7 text-ink-light/80 sm:text-base">
+                {data.couple.brideFullName} અને {data.couple.groomFullName} તમારા પ્રેમ અને આશીર્વાદને કૃતજ્ઞતાપૂર્વક આવકારે છે.
               </p>
-              <p className="mt-3 text-sm leading-7 text-cream/65">
-                With warm regards — {data.family.brideFather} &amp; {data.family.brideMother}
+              <p className="mt-3 text-sm leading-7 text-ink-light/65">
+                સ્નેહપૂર્વક — {data.family.brideFather} અને {data.family.brideMother}
               </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-cream/70">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-ink-light/70">
                 <Sparkles className="h-4 w-4 text-gold" />
                 {data.couple.weddingDate}
               </div>
@@ -106,25 +123,25 @@ export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8 }}
           >
-            <p className="font-display text-xl tracking-[0.16em] text-cream sm:text-2xl">{data.family.name} Welcomes You</p>
-            <p className="mt-3 text-sm leading-7 text-cream/75">
-              We are deeply grateful for your love, presence, and blessings as {data.couple.brideName} and{' '}
-              {data.couple.groomName} begin this cherished journey together.
+            <p className="font-display text-xl tracking-[0.02em] text-maroon sm:text-2xl">{data.family.name} તમારું સ્વાગત કરે છે</p>
+            <p className="mt-3 text-sm leading-7 text-ink-light/80">
+              {data.couple.brideName} અને {data.couple.groomName} આ પ્રિય સફર સાથે શરૂ કરે છે ત્યારે તમારા પ્રેમ,
+              હાજરી અને આશીર્વાદ માટે અમે અંતઃકરણપૂર્વક આભારી છીએ.
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { label: 'Save Invitation', icon: Download, onClick: saveInvitation },
-                { label: 'Share Invitation', icon: Share2, onClick: shareInvitation },
-                { label: 'Call Family', icon: Phone, href: telLink(data.family.phoneNumber) },
-                { label: 'WhatsApp', icon: MessageCircle, href: whatsappLink(data.family.whatsappNumber, `${data.couple.brideName} & ${data.couple.groomName} wedding invitation`) },
+                { id: 'save', label: 'નિમંત્રણ સેવ કરો', icon: Download, onClick: saveInvitation },
+                { id: 'share', label: 'નિમંત્રણ શેર કરો', icon: Share2, onClick: shareInvitation },
+                { id: 'call', label: 'પરિવારને કૉલ કરો', icon: Phone, href: telLink(data.family.phoneNumber) },
+                { id: 'whatsapp', label: 'વોટ્સએપ', icon: MessageCircle, href: whatsappLink(data.family.whatsappNumber, `${data.couple.brideName} અને ${data.couple.groomName} લગ્ન નિમંત્રણ`) },
               ].map((action) => {
                 const Icon = action.icon;
                 const baseClass =
-                  'inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-4 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-cream transition hover:bg-white/10 sm:px-4 sm:text-xs sm:tracking-[0.22em]';
+                  'inline-flex items-center justify-center gap-2 rounded-2xl border border-maroon/15 bg-maroon/5 px-3 py-4 text-[0.62rem] font-medium uppercase tracking-[0.02em] text-ink-light transition hover:bg-maroon/10 sm:px-4 sm:text-xs';
 
                 if ('href' in action && action.href) {
                   return (
-                    <a key={action.label} href={action.href} target={action.label === 'Call Family' ? undefined : '_blank'} rel="noreferrer" className={baseClass}>
+                    <a key={action.id} href={action.href} target={action.id === 'call' ? undefined : '_blank'} rel="noreferrer" className={baseClass}>
                       <Icon className="h-4 w-4 text-gold" />
                       {action.label}
                     </a>
@@ -132,7 +149,7 @@ export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps
                 }
 
                 return (
-                  <button key={action.label} type="button" onClick={action.onClick} className={baseClass}>
+                  <button key={action.id} type="button" onClick={action.onClick} className={baseClass}>
                     <Icon className="h-4 w-4 text-gold" />
                     {action.label}
                   </button>
@@ -142,6 +159,6 @@ export function ThankYouSection({ data, isActive = false }: ThankYouSectionProps
           </motion.div>
         </div>
       </div>
-    </div>
+    </StepShell>
   );
 }

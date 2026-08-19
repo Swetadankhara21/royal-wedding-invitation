@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 import { weddingData } from '@/data/wedding';
@@ -12,7 +12,10 @@ export const metadata: Metadata = {
     description: weddingData.brand.seoDescription,
     type: 'website',
   },
-  themeColor: '#7B1113',
+};
+
+export const viewport: Viewport = {
+  themeColor: '#2C5945',
 };
 
 export default function RootLayout({
@@ -21,7 +24,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="hi">
+    <html lang="gu">
       <body>{children}</body>
     </html>
   );

@@ -1,15 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Manrope:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Manrope:wght@300;400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --wedding-gold: #d4af37;
-  --wedding-maroon: #7b1113;
-  --wedding-cream: #fff6ea;
-  --wedding-ink: #120908;
+  color-scheme: light;
 }
 
 html {
@@ -17,35 +13,51 @@ html {
 }
 
 body {
-  @apply bg-ink font-body text-cream antialiased;
+  @apply font-body antialiased;
+  color: #182420;
   background:
-    radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.22), transparent 30%),
-    radial-gradient(circle at 90% 100%, rgba(123, 17, 19, 0.34), transparent 28%),
-    linear-gradient(180deg, #2a1612 0%, #120908 42%, #1c100e 100%);
+    radial-gradient(circle at 12% 0%, rgba(198, 162, 85, 0.12), transparent 34%),
+    radial-gradient(circle at 90% 100%, rgba(44, 89, 69, 0.07), transparent 30%),
+    linear-gradient(180deg, #f6f9f3 0%, #f1f5ec 50%, #e9efe3 100%);
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(212, 175, 55, 0.35);
-  color: #fff8ee;
+  background: rgba(198, 162, 85, 0.45);
+  color: #14302a;
+}
+
+/* Shared section background — single source of truth for the "royal paper" gradient.
+   Change the token hex values in tailwind.config.ts and this updates everywhere. */
+.bg-royal-surface {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(198, 162, 85, 0.14), transparent 34%),
+    radial-gradient(circle at 90% 100%, rgba(44, 89, 69, 0.08), transparent 30%),
+    linear-gradient(180deg, #f6f9f3 0%, #f1f5ec 50%, #e9efe3 100%);
+}
+
+.bg-royal-surface-loading {
+  background:
+    radial-gradient(circle at top, rgba(198, 162, 85, 0.22), transparent 34%),
+    linear-gradient(180deg, #f6f9f3 0%, #f1f5ec 55%, #e9efe3 100%);
 }
 
 .royal-pattern {
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.16) 0 1px, transparent 1px 100%),
-    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 100%);
+    radial-gradient(circle at 20% 20%, rgba(198, 162, 85, 0.22) 0 1px, transparent 1px 100%),
+    radial-gradient(circle at 80% 80%, rgba(44, 89, 69, 0.12) 0 1px, transparent 1px 100%);
   background-size: 42px 42px;
 }
 
 .glass-panel {
-  backdrop-filter: blur(18px);
-  background: linear-gradient(180deg, rgba(255, 248, 238, 0.12), rgba(255, 248, 238, 0.05));
-  border: 1px solid rgba(255, 248, 238, 0.15);
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.4));
+  border: 1px solid rgba(44, 89, 69, 0.14);
 }
 
 .gold-text {
-  background: linear-gradient(90deg, #fff4cf 0%, #d4af37 35%, #fff8ee 60%, #d4af37 100%);
+  background: linear-gradient(90deg, #c6a255 0%, #2c5945 35%, #e9dab2 60%, #2c5945 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -62,7 +74,7 @@ body {
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(145deg, rgba(212, 175, 55, 0.85), rgba(255, 248, 238, 0.15), rgba(123, 17, 19, 0.7));
+  background: linear-gradient(145deg, rgba(198, 162, 85, 0.9), rgba(255, 255, 255, 0.55), rgba(44, 89, 69, 0.75));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
@@ -70,7 +82,61 @@ body {
 }
 
 .ornamental-line {
-  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.9), rgba(255, 248, 238, 0.8), rgba(212, 175, 55, 0.9), transparent);
+  background: linear-gradient(90deg, transparent, rgba(44, 89, 69, 0.55), rgba(198, 162, 85, 0.95), rgba(44, 89, 69, 0.55), transparent);
+}
+
+/* A small teal banner with notched ends, echoing the printed card's ribbon-style
+   section labels (e.g. its "Function" badges). Cream/gold text reads on the teal fill. */
+.ribbon-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: #2c5945;
+  color: #f1f5ec;
+  clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%);
+}
+
+/* A row of gold "scallops" cut from a bar, matching the card's scalloped foil edge. */
+.scalloped-edge {
+  position: relative;
+}
+
+.scalloped-edge::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 16px;
+  background: linear-gradient(135deg, #c6a255, #e9dab2 50%, #c6a255);
+  -webkit-mask: radial-gradient(circle at 10px 0, transparent 9px, #000 10px) repeat-x;
+  mask: radial-gradient(circle at 10px 0, transparent 9px, #000 10px) repeat-x;
+  -webkit-mask-size: 20px 20px;
+  mask-size: 20px 20px;
+  pointer-events: none;
+}
+
+/* Ornate arch "card niche" frame — the pointed-arch top + double gold rule that
+   echoes the reference card's ivory arch panel. Wrap a section's hero content in
+   `.ornate-frame`; corner sprigs are separate absolutely-positioned SVGs. */
+.ornate-frame {
+  position: relative;
+  border-radius: 3.5rem 3.5rem 1.75rem 1.75rem;
+  border: 1px solid rgba(198, 162, 85, 0.55);
+  box-shadow:
+    0 0 0 6px rgba(241, 245, 236, 0.9),
+    0 0 0 7px rgba(198, 162, 85, 0.55),
+    0 20px 45px rgba(20, 48, 42, 0.14);
+}
+
+/* Thin repeating jali/lattice band, matching the card's foil trellis border strip. */
+.jali-band {
+  height: 14px;
+  background-image: linear-gradient(45deg, rgba(198, 162, 85, 0.55) 25%, transparent 25%, transparent 75%, rgba(198, 162, 85, 0.55) 75%),
+    linear-gradient(45deg, rgba(198, 162, 85, 0.55) 25%, transparent 25%, transparent 75%, rgba(198, 162, 85, 0.55) 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  opacity: 0.7;
 }
 
 .scroll-snap-container {
@@ -81,21 +147,22 @@ body {
   scroll-snap-align: start;
 }
 
+/* Static shape/gradient/filter only — the falling motion is driven entirely by
+   framer-motion in PetalField so it can be gated by reduced-motion/mobile checks. */
 .petal {
   position: absolute;
   width: 14px;
   height: 18px;
   border-radius: 100% 0 100% 0;
-  background: linear-gradient(180deg, rgba(255, 232, 196, 0.95), rgba(212, 175, 55, 0.9));
-  opacity: 0.8;
-  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.4));
-  animation: petalFall linear infinite;
+  background: linear-gradient(180deg, rgba(198, 162, 85, 0.95), rgba(44, 89, 69, 0.55));
+  opacity: 0.85;
+  filter: drop-shadow(0 0 6px rgba(44, 89, 69, 0.25));
 }
 
 .hero-grid {
   background-image:
-    linear-gradient(rgba(255, 248, 238, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 248, 238, 0.02) 1px, transparent 1px);
+    linear-gradient(rgba(44, 89, 69, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 89, 69, 0.05) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
@@ -104,8 +171,8 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.3), rgba(212, 175, 55, 0.05));
-  box-shadow: 0 0 60px rgba(212, 175, 55, 0.18);
+  background: radial-gradient(circle, rgba(198, 162, 85, 0.35), rgba(198, 162, 85, 0.08));
+  box-shadow: 0 0 40px rgba(198, 162, 85, 0.25), inset 0 0 0 1px rgba(44, 89, 69, 0.18);
 }
 
 .cursor-glow {
@@ -117,21 +184,14 @@ body {
   border-radius: 9999px;
   pointer-events: none;
   z-index: 40;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.35), transparent 60%);
-  mix-blend-mode: screen;
-  filter: blur(8px);
+  background: radial-gradient(circle, rgba(44, 89, 69, 0.22), transparent 60%);
+  mix-blend-mode: multiply;
+  filter: blur(10px);
   transform: translate(-50%, -50%);
 }
 
 .text-shadow-soft {
-  text-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
-}
-
-.shadow-royal {
-  box-shadow:
-    0 10px 40px rgba(0, 0, 0, 0.28),
-    0 0 0 1px rgba(255, 248, 238, 0.08) inset,
-    0 0 50px rgba(212, 175, 55, 0.08);
+  text-shadow: 0 0 20px rgba(44, 89, 69, 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -164,7 +224,7 @@ body {
 @media (max-width: 640px) {
   body {
     background:
-      radial-gradient(circle at top, rgba(212, 175, 55, 0.18), transparent 32%),
-      linear-gradient(180deg, #2a1411 0%, #120908 45%, #1a100e 100%);
+      radial-gradient(circle at top, rgba(198, 162, 85, 0.16), transparent 32%),
+      linear-gradient(180deg, #f6f9f3 0%, #f1f5ec 50%, #e9efe3 100%);
   }
 }

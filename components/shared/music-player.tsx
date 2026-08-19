@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Music2, Pause, Play, Volume2, VolumeOff } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
 type Track = {
   title: string;
@@ -57,6 +58,7 @@ async function fadeVolume(
 }
 
 export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel, autoStartToken = 0 }: MusicPlayerProps) {
+  const reducedMotion = useReducedMotion();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [audioReady, setAudioReady] = useState(false);
@@ -273,7 +275,7 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel, autoSta
 
   return (
     <motion.div
-      className="fixed bottom-24 right-3 z-50 w-[11.75rem] max-w-[calc(100vw-1.5rem)] sm:bottom-4 sm:right-4 sm:w-[14rem]"
+      className="fixed bottom-24 right-3 z-50 w-[11.75rem] max-w-[calc(100vw-1.5rem)] sm:w-[14rem] lg:bottom-4 lg:right-4"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
     >
@@ -283,9 +285,9 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel, autoSta
             <Music2 className="h-3.5 w-3.5" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[0.55rem] uppercase tracking-[0.32em] text-cream/45">Now Playing</p>
-            <p className="truncate text-[0.78rem] font-semibold leading-5 text-cream">{currentTitle}</p>
-            <p className="truncate text-[0.55rem] uppercase tracking-[0.18em] text-cream/45">{activeSectionLabel}</p>
+            <p className="text-[0.55rem] uppercase tracking-[0.02em] text-ink-light/50">હમણાં વાગે છે</p>
+            <p className="truncate text-[0.78rem] font-semibold leading-5 text-ink-light">{currentTitle}</p>
+            <p className="truncate text-[0.55rem] uppercase tracking-[0.02em] text-ink-light/50">{activeSectionLabel}</p>
           </div>
         </div>
         <div className="mt-2.5 flex items-center justify-between gap-2">
@@ -295,20 +297,22 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel, autoSta
                 key={index}
                 className="w-0.5 rounded-full bg-gold sm:w-1"
                 animate={
-                  isPlaying
-                    ? {
-                        height: [height, height + 8, height + 3, height + 10],
-                        opacity: [0.5, 1, 0.7, 1],
-                      }
-                    : { height, opacity: 0.35 }
+                  reducedMotion
+                    ? { height, opacity: isPlaying ? 1 : 0.35 }
+                    : isPlaying
+                      ? {
+                          height: [height, height + 8, height + 3, height + 10],
+                          opacity: [0.5, 1, 0.7, 1],
+                        }
+                      : { height, opacity: 0.35 }
                 }
-                transition={{ duration: 1.1 + index * 0.1, repeat: Infinity, ease: 'easeInOut' }}
+                transition={reducedMotion ? { duration: 0 } : { duration: 1.1 + index * 0.1, repeat: Infinity, ease: 'easeInOut' }}
                 style={{ height }}
               />
             ))}
           </div>
-          <div className="text-[0.55rem] uppercase tracking-[0.24em] text-cream/45">
-            {isMuted ? 'Muted' : isPlaying ? 'Live' : 'Idle'}
+          <div className="text-[0.55rem] uppercase tracking-[0.02em] text-ink-light/50">
+            {isMuted ? 'મ્યૂટ' : isPlaying ? 'ચાલુ' : 'થોભેલું'}
           </div>
         </div>
         <div className="mt-2 flex items-center gap-2">
@@ -317,17 +321,17 @@ export function MusicPlayer({ tracks, activeTrackId, activeSectionLabel, autoSta
             onClick={() => {
               void handlePlayPause();
             }}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gold/15 px-2.5 py-2 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-cream transition hover:bg-gold/25"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gold/15 px-2.5 py-2 text-[0.62rem] font-medium uppercase tracking-[0.02em] text-ink-light transition hover:bg-gold/25"
           >
             {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            <span>{isPlaying ? 'Pause' : 'Play'}</span>
+            <span>{isPlaying ? 'થોભાવો' : 'ચલાવો'}</span>
           </button>
 
           <button
             type="button"
             onClick={toggleMute}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cream transition hover:bg-white/10"
-            aria-label={isMuted ? 'Unmute music' : 'Mute music'}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-maroon/15 bg-maroon/5 text-ink-light transition hover:bg-maroon/10"
+            aria-label={isMuted ? 'સંગીત ચાલુ કરો' : 'સંગીત મ્યૂટ કરો'}
           >
             {isMuted ? <VolumeOff className="h-3.5 w-3.5 text-gold" /> : <Volume2 className="h-3.5 w-3.5 text-gold" />}
           </button>

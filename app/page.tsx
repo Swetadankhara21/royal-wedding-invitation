@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { LoadingScreen } from '@/components/shared/loading-screen';
 import { MusicPlayer } from '@/components/shared/music-player';
 import { IntroSection } from '@/components/sections/intro-section';
+import { BlessingsSection } from '@/components/sections/blessings-section';
 import { CoupleSection } from '@/components/sections/couple-section';
 import { TimelineSection } from '@/components/sections/timeline-section';
 import { ThankYouSection } from '@/components/sections/thank-you-section';
@@ -14,13 +15,15 @@ import { useMousePosition } from '@/hooks/use-mouse-position';
 import { cn } from '@/utils/class-name';
 
 const steps = [
-  { id: 'step-1', title: 'Welcome' },
-  { id: 'step-2', title: 'Couple' },
-  { id: 'step-3', title: 'Functions' },
-  { id: 'step-4', title: 'Thanks' },
+  { id: 'step-1', title: 'સ્વાગત' },
+  { id: 'step-2', title: 'આશીર્વાદ' },
+  { id: 'step-3', title: 'યુગલ' },
+  { id: 'step-4', title: 'કાર્યક્રમો' },
+  { id: 'step-5', title: 'આભાર' },
 ] as const;
 
-const sectionIds = ['intro', 'couple', 'timeline', 'thanks'] as const;
+// Blessings reuses the intro devotional track — there's no dedicated 5th audio asset.
+const sectionIds = ['intro', 'intro', 'couple', 'timeline', 'thanks'] as const;
 
 export default function Page() {
   const [loading, setLoading] = useState(true);
@@ -87,15 +90,12 @@ export default function Page() {
     sectionRefs.current[clamped]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const sectionNodes = [
-    <IntroSection key="intro" data={weddingData} onNext={() => setStep(1)} />,
-    <CoupleSection key="couple" data={weddingData} onNext={() => setStep(2)} />,
-    <TimelineSection key="timeline" data={weddingData} onNext={() => setStep(3)} />,
-    <ThankYouSection key="thanks" data={weddingData} isActive={activeStep === 3} />,
-  ];
+  const setSectionRef = (index: number) => (node: HTMLElement | null) => {
+    sectionRefs.current[index] = node;
+  };
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-ink text-cream">
+    <main className="relative min-h-screen overflow-x-hidden bg-cream text-ink-light">
       <div
         className={cn('cursor-glow hidden transition-opacity duration-300 lg:block', mouse.active ? 'opacity-100' : 'opacity-0')}
         style={{ left: mouse.x, top: mouse.y }}
@@ -108,19 +108,19 @@ export default function Page() {
             type="button"
             onClick={() => setStep(index)}
             className={cn(
-              'pointer-events-auto group flex items-center gap-3 rounded-full border px-3 py-2 text-left text-xs uppercase tracking-[0.3em] transition-all',
-              activeStep === index ? 'border-gold/50 bg-gold/15 text-gold' : 'border-white/10 bg-white/5 text-cream/60 hover:text-cream',
+              'pointer-events-auto group flex items-center gap-3 rounded-full border px-3 py-2 text-left text-xs uppercase tracking-[0.02em] transition-all',
+              activeStep === index ? 'border-gold/50 bg-gold/15 text-maroon' : 'border-maroon/15 bg-white/60 text-ink-light/55 hover:text-ink-light',
             )}
           >
-            <span className={cn('h-2.5 w-2.5 rounded-full transition', activeStep === index ? 'bg-gold shadow-glow' : 'bg-cream/30')} />
+            <span className={cn('h-2.5 w-2.5 rounded-full transition', activeStep === index ? 'bg-gold shadow-glow' : 'bg-maroon/25')} />
             <span>{step.title}</span>
           </button>
         ))}
       </div>
 
-      <div className="pointer-events-none fixed right-4 top-4 z-40 hidden items-center gap-3 rounded-full border border-gold/20 bg-ink/70 px-4 py-2 text-xs uppercase tracking-[0.35em] text-cream/80 backdrop-blur-md sm:flex">
+      <div className="pointer-events-none fixed right-4 top-4 z-40 hidden items-center gap-3 rounded-full border border-gold/30 bg-white/70 px-4 py-2 text-xs uppercase tracking-[0.02em] text-maroon backdrop-blur-md sm:flex">
         <Sparkles className="h-4 w-4 text-gold" />
-        Shweta + Jigar
+        શ્વેતા + જીગર
       </div>
 
       <motion.div
@@ -135,52 +135,25 @@ export default function Page() {
 
       {!loading ? (
         <div className="scroll-snap-container relative">
-          <div
-            ref={(el) => {
-              sectionRefs.current[0] = el;
-            }}
-            className="scroll-snap-section"
-          >
-            {sectionNodes[0]}
-          </div>
-          <div
-            ref={(el) => {
-              sectionRefs.current[1] = el;
-            }}
-            className="scroll-snap-section"
-          >
-            {sectionNodes[1]}
-          </div>
-          <div
-            ref={(el) => {
-              sectionRefs.current[2] = el;
-            }}
-            className="scroll-snap-section"
-          >
-            {sectionNodes[2]}
-          </div>
-          <div
-            ref={(el) => {
-              sectionRefs.current[3] = el;
-            }}
-            className="scroll-snap-section"
-          >
-            {sectionNodes[3]}
-          </div>
+          <IntroSection ref={setSectionRef(0)} data={weddingData} onNext={() => setStep(1)} />
+          <BlessingsSection ref={setSectionRef(1)} data={weddingData} onNext={() => setStep(2)} />
+          <CoupleSection ref={setSectionRef(2)} data={weddingData} onNext={() => setStep(3)} />
+          <TimelineSection ref={setSectionRef(3)} data={weddingData} onNext={() => setStep(4)} />
+          <ThankYouSection ref={setSectionRef(4)} data={weddingData} isActive={activeStep === 4} />
         </div>
       ) : null}
 
       {!loading ? (
         <div className="fixed inset-x-3 bottom-3 z-40 lg:hidden">
-          <div className="glass-panel shadow-royal grid grid-cols-4 gap-2 rounded-3xl border border-gold/20 p-2 backdrop-blur-xl">
+          <div className="glass-panel shadow-royal flex gap-2 overflow-x-auto rounded-3xl border border-gold/20 p-2 backdrop-blur-xl">
             {steps.map((step, index) => (
               <button
                 key={step.id}
                 type="button"
                 onClick={() => setStep(index)}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center rounded-2xl px-2 py-2 text-center text-[0.62rem] uppercase tracking-[0.22em] transition',
-                  activeStep === index ? 'bg-gold text-maroon' : 'bg-white/5 text-cream/70',
+                  'flex min-h-14 shrink-0 flex-col items-center justify-center rounded-2xl px-4 py-2 text-center text-[0.62rem] uppercase tracking-[0.02em] transition',
+                  activeStep === index ? 'bg-gold text-maroon' : 'bg-maroon/5 text-ink-light/65',
                 )}
               >
                 <span className={cn('mb-1 h-2 w-2 rounded-full', activeStep === index ? 'bg-maroon' : 'bg-gold/60')} />
@@ -195,7 +168,7 @@ export default function Page() {
         <MusicPlayer
           tracks={weddingData.music.tracks}
           activeTrackId={sectionIds[activeStep]}
-          activeSectionLabel={steps[activeStep]?.title ?? 'Blessings'}
+          activeSectionLabel={steps[activeStep]?.title ?? 'આશીર્વાદ'}
           autoStartToken={musicToken}
         />
       ) : null}

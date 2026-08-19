@@ -31,10 +31,15 @@ export type WeddingData = {
   };
   family: {
     name: string;
+    hometown: string;
     phoneNumber: string;
     whatsappNumber: string;
     brideFather: string;
     brideMother: string;
+    groomFather: string;
+    groomMother: string;
+    /** Paternal uncles (kaka) of the bride, listed on the invitation. */
+    elders: string[];
   };
   venue: {
     name: string;
@@ -83,120 +88,131 @@ export type WeddingData = {
 
 export const weddingData: WeddingData = {
   couple: {
-    brideName: 'Shweta',
-    groomName: 'Jigar',
-    brideFullName: 'Shweta Jitubhai Dankhara',
-    groomFullName: 'Jigarkumar Tulsibhai Golakiya',
-    weddingDate: '24 November 2026',
+    brideName: 'શ્વેતા',
+    groomName: 'જીગર',
+    brideFullName: 'શ્વેતા જીતુભાઈ ડાંખરા',
+    groomFullName: 'જીગરકુમાર તુલસીભાઈ ગોલકિયા',
+    weddingDate: '24 નવેમ્બર 2026',
     weddingDateISO: '2026-11-24T17:00:00+05:30',
-    tagline: 'Two Souls, One Sacred Promise',
+    tagline: 'બે આત્મા, એક પવિત્ર વચન',
   },
   family: {
-    name: 'Dankhara Family',
-    phoneNumber: '+91 98765 43210',
-    whatsappNumber: '919876543210',
-    brideFather: 'Jitubhai Nagjibhai Dankhara',
-    brideMother: 'Hiraben Jitubhai Dankhara',
+    name: 'ડાંખરા પરિવાર',
+    hometown: 'તારસમિયા',
+    phoneNumber: '+91 98249 67251',
+    whatsappNumber: '919824967251',
+    brideFather: 'જીતુભાઈ નાગજીભાઈ ડાંખરા',
+    brideMother: 'હીરાબેન જીતુભાઈ ડાંખરા',
+    groomFather: 'તુલસીભાઈ ગોલકિયા',
+    groomMother: 'કસ્તુરબેન તુલસીભાઈ ગોલકિયા',
+    elders: [
+      'રમેશભાઈ રણછોડભાઈ ડાંખરા',
+      'સુરેશભાઈ શામજીભાઈ ડાંખરા',
+      'હસમુખભાઈ જીવરાજભાઈ ડાંખરા',
+      'રમેશભાઈ ડુંગરશીભાઈ ડાંખરા',
+      'હિંમતભાઈ મકોડભાઈ ડાંખરા',
+      'જીતુભાઈ વલ્લભભાઈ ડાંખરા',
+    ],
   },
   venue: {
-    name: 'Shiv Farm',
-    city: 'Surat',
-    fullAddress: 'Shiv Farm, Surat, Gujarat, India',
+    name: 'શિવ ફાર્મ',
+    city: 'સુરત',
+    fullAddress: 'શિવ ફાર્મ, સુરત, ગુજરાત, ભારત',
     mapLink: 'https://www.google.com/maps/search/?api=1&query=Shiv%20Farm%20Surat',
   },
   music: {
     tracks: {
       intro: {
-        title: 'Vakratunda Mahakaya - Soft Instrumental',
+        title: 'વક્રતુંડ મહાકાય - સૌમ્ય વાદ્યસંગીત',
         src: '/music/intro-ganesh.mp3?v=inst3',
       },
       couple: {
-        title: 'Kesariya Instrumental',
+        title: 'કેસરિયા વાદ્યસંગીત',
         src: '/music/couple-romance.mp3?v=inst3',
       },
       timeline: {
-        title: 'Shehnai + Santoor Instrumental',
+        title: 'શરણાઈ + સંતૂર વાદ્યસંગીત',
         src: '/music/timeline-celebration.mp3?v=inst3',
       },
       thanks: {
-        title: 'Perfect Piano Instrumental',
+        title: 'પિયાનો વાદ્યસંગીત',
         src: '/music/thanks-blessing.mp3?v=inst3',
       },
     },
   },
   intro: {
-    shloka: 'Vakratunda Mahakaya Suryakoti Samaprabha, Nirvighnam Kuru Me Deva Sarva-Kaaryeshu Sarvada.',
+    shloka: 'વક્રતુંડ મહાકાય સૂર્યકોટિ સમપ્રભ, નિર્વિઘ્નં કુરુ મે દેવ સર્વ-કાર્યેષુ સર્વદા.',
     meaning:
-      'हे गणेश जी, हमारे हर शुभ कार्य में आने वाली बाधाओं को दूर करें और बुद्धि, शांति तथा समृद्धि का आशीर्वाद दें।',
+      'હે ગણેશજી, અમારા દરેક શુભ કાર્યમાં આવતી બાધાઓ દૂર કરો અને બુદ્ધિ, શાંતિ તથા સમૃદ્ધિના આશીર્વાદ આપો.',
     ganeshaImage: ['/wedding/ganpati-bapa.jpg'],
     riddhiSiddhiImage: ['/wedding/ganpati-bapa.jpg'],
   },
   blessings: [
     {
-      title: 'Ma Khodiyar',
+      title: 'મા ખોડિયાર',
       image: ['/wedding/ma-khodiyar.jpg?v=2'],
-      message: 'Ma Khodiyar na aashirvad thi aa navi yatra ma sahas, shanti ane khushi sadaiv bani rahe.',
+      message: 'મા ખોડિયારના આશીર્વાદથી આ નવી યાત્રામાં સાહસ, શાંતિ અને ખુશી સદૈવ બની રહે.',
     },
     {
-      title: 'Ma Meldi',
+      title: 'મા મેલડી',
       image: ['/wedding/ma-meldi.jpg?v=2'],
-      message: 'Ma Meldi na krupa-aashirvad thi ghar ma samruddhi, sakshamta ane lagaatar prem varasato rahe.',
+      message: 'મા મેલડીના કૃપા-આશીર્વાદથી ઘરમાં સમૃદ્ધિ, સક્ષમતા અને લગાતાર પ્રેમ વરસતો રહે.',
     },
   ],
   timeline: [
     {
-      name: 'Mandap Muhurat',
-      date: '23 November 2026',
-      time: 'Morning',
-      dressCode: ['Traditional Kurta', 'Saree'],
-      venueName: 'Shiv Farm',
-      venueCity: 'Surat',
+      name: 'મંડપ મુહૂર્ત',
+      date: '23 નવેમ્બર 2026',
+      time: 'સવારે',
+      dressCode: ['પરંપરાગત કુર્તા', 'સાડી'],
+      venueName: 'શિવ ફાર્મ',
+      venueCity: 'સુરત',
       mapLink: 'https://www.google.com/maps/search/?api=1&query=Shiv%20Farm%20Surat',
-      description: 'The sacred beginning under the golden canopy of blessings.',
+      description: 'આશીર્વાદના સુવર્ણ છત્ર હેઠળ પવિત્ર શરૂઆત.',
       image: ['/wedding/ganpati-bapa.jpg', '/wedding/1C4A8309.JPG'],
       icon: 'mandap',
       accent: 'from-gold/30 via-maroon/25 to-transparent',
     },
     {
-      name: 'Haldi Ceremony',
-      date: '23 November 2026',
-      time: '2:00 PM',
-      dressCode: ['Yellow Kurta', 'Yellow Choli'],
-      venueName: 'Shiv Farm',
-      venueCity: 'Surat',
+      name: 'હળદી વિધિ',
+      date: '23 નવેમ્બર 2026',
+      time: 'બપોરે 2:00 વાગ્યે',
+      dressCode: ['પીળો કુર્તો', 'પીળી ચોળી'],
+      venueName: 'શિવ ફાર્મ',
+      venueCity: 'સુરત',
       mapLink: 'https://www.google.com/maps/search/?api=1&query=Shiv%20Farm%20Surat',
-      description: 'A vibrant ritual filled with turmeric, laughter, and bright blessings.',
+      description: 'હળદી, હાસ્ય અને ઉજ્જવળ આશીર્વાદથી ભરપૂર જીવંત વિધિ.',
       image: ['/wedding/ma-meldi.jpg', '/wedding/ma-khodiyar.jpg'],
       icon: 'sun',
-      accent: 'from-gold/35 via-amber-200/25 to-transparent',
+      accent: 'from-gold/35 via-gold-light/25 to-transparent',
     },
     {
-      name: 'Raas Garba Night',
-      date: '23 November 2026',
-      time: '8:00 PM',
-      dressCode: ['Traditional Chaniya Choli', 'Kurta'],
-      venueName: 'Shiv Farm',
-      venueCity: 'Surat',
+      name: 'રાસ ગરબા રાત્રિ',
+      date: '23 નવેમ્બર 2026',
+      time: 'રાત્રે 8:00 વાગ્યે',
+      dressCode: ['પરંપરાગત ચણિયા ચોળી', 'કુર્તા'],
+      venueName: 'શિવ ફાર્મ',
+      venueCity: 'સુરત',
       mapLink: 'https://www.google.com/maps/search/?api=1&query=Shiv%20Farm%20Surat',
-      description: 'A royal night of music, dandiya, and endless celebration.',
+      description: 'સંગીત, દાંડિયા અને અવિરત ઉજવણીની શાહી રાત્રિ.',
       image: ['/wedding/couple-shweta-jigar.jpg', '/wedding/1C4A8309.JPG'],
       icon: 'sparkles',
-      accent: 'from-maroon/45 via-fuchsia-200/15 to-transparent',
-      extra: ['Dandiya sticks', 'Live music'],
+      accent: 'from-maroon/45 via-gold-light/15 to-transparent',
+      extra: ['દાંડિયા', 'જીવંત સંગીત'],
     },
     {
-      name: 'Wedding Ceremony',
-      date: '24 November 2026',
-      time: 'Hastmelap 5:00 PM | Dinner 10:00 PM',
-      dressCode: ['Traditional Choli', 'Kurti', 'Kurta'],
-      venueName: 'Shiv Farm',
-      venueCity: 'Surat',
+      name: 'લગ્ન વિધિ',
+      date: '24 નવેમ્બર 2026',
+      time: 'હસ્તમેળાપ સાંજે 5:00 વાગ્યે | ભોજન રાત્રે 10:00 વાગ્યે',
+      dressCode: ['પરંપરાગત ચોળી', 'કુર્તી', 'કુર્તા'],
+      venueName: 'શિવ ફાર્મ',
+      venueCity: 'સુરત',
       mapLink: 'https://www.google.com/maps/search/?api=1&query=Shiv%20Farm%20Surat',
-      description: 'The sacred union beneath the mandap, wrapped in blessings and celebration.',
+      description: 'મંડપ નીચે પવિત્ર મિલન, આશીર્વાદ અને ઉજવણીથી ઘેરાયેલું.',
       image: ['/wedding/1C4A8309.JPG', '/wedding/couple-shweta-jigar.jpg'],
       icon: 'heart',
       accent: 'from-gold/35 via-white/15 to-transparent',
-      extra: ['Hastmelap', 'Dinner celebration'],
+      extra: ['હસ્તમેળાપ', 'ભોજન સમારંભ'],
     },
   ],
   gallery: {
@@ -204,9 +220,9 @@ export const weddingData: WeddingData = {
     family: ['/wedding/1C4A8309.JPG', '/wedding/couple-shweta-jigar.jpg'],
   },
   brand: {
-    invitationTitle: 'Shweta and Jigar Wedding Invitation',
-    seoTitle: 'Shweta & Jigar Wedding Invitation | Dankhara × Golakiya',
+    invitationTitle: 'શ્વેતા અને જીગર લગ્ન નિમંત્રણ',
+    seoTitle: 'શ્વેતા અને જીગર લગ્ન નિમંત્રણ | ડાંખરા × ગોલકિયા',
     seoDescription:
-      'Digital wedding invitation for Shweta Jitubhai Dankhara and Jigarkumar Tulsibhai Golakiya — with blessings, functions, and music for every step.',
+      'શ્વેતા જીતુભાઈ ડાંખરા અને જીગરકુમાર તુલસીભાઈ ગોલકિયા માટે ડિજિટલ લગ્ન નિમંત્રણ — દરેક પગલે આશીર્વાદ, કાર્યક્રમો અને સંગીત સાથે.',
   },
 };

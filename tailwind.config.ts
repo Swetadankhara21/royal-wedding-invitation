@@ -12,17 +12,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        gold: '#E8C56A',
-        maroon: '#8E1A28',
-        cream: '#FFF4E4',
+        // Repointed from the original maroon/gold "royal" palette to the sage-teal +
+        // brass-gold card reference (Dudhat Parivar sample). Token *names* stay the
+        // same on purpose — every component already styles itself with text-maroon,
+        // border-gold/40, bg-maroon/5, etc. — so retinting here recolors the whole
+        // site without touching each component's classNames.
+        gold: '#C6A255',
+        'gold-light': '#E9DAB2',
+        maroon: '#2C5945',
+        'maroon-deep': '#14302A',
+        cream: '#F1F5EC',
         brown: '#3A1F18',
-        ink: '#0C0605',
-        rose: '#C45C5C',
+        ink: '#0B120F',
+        'ink-light': '#182420',
+        rose: '#C9748A',
       },
       boxShadow: {
-        royal: '0 18px 60px rgba(142, 26, 40, 0.28), 0 0 40px rgba(232, 197, 106, 0.12)',
-        glow: '0 0 48px rgba(232, 197, 106, 0.42)',
-        depth: '0 25px 50px rgba(0,0,0,0.45), 0 0 0 1px rgba(232,197,106,0.12)',
+        royal: '0 14px 40px rgba(44, 89, 69, 0.14), 0 2px 10px rgba(20, 48, 42, 0.08)',
+        glow: '0 0 24px rgba(198, 162, 85, 0.38)',
+        depth: '0 20px 45px rgba(20, 48, 42, 0.16), 0 0 0 1px rgba(198, 162, 85, 0.18)',
       },
       keyframes: {
         floaty: {
@@ -61,16 +69,20 @@ const config: Config = {
       },
       backgroundImage: {
         'royal-gradient':
-          'radial-gradient(circle at top, rgba(232,197,106,0.28), transparent 30%), linear-gradient(180deg, rgba(142,26,40,0.95), rgba(12,6,5,1))',
+          'radial-gradient(circle at top, rgba(198,162,85,0.28), transparent 30%), linear-gradient(180deg, rgba(44,89,69,0.95), rgba(11,18,15,1))',
         'cream-gradient':
-          'linear-gradient(180deg, rgba(255,244,228,1), rgba(255,236,210,1))',
+          'linear-gradient(180deg, rgba(241,245,236,1), rgba(233,218,178,1))',
         pattern:
-          'radial-gradient(circle at 25% 20%, rgba(232,197,106,0.16) 0 1px, transparent 1px 100%), radial-gradient(circle at 75% 80%, rgba(255,255,255,0.08) 0 1px, transparent 1px 100%)',
+          'radial-gradient(circle at 25% 20%, rgba(198,162,85,0.16) 0 1px, transparent 1px 100%), radial-gradient(circle at 75% 80%, rgba(255,255,255,0.08) 0 1px, transparent 1px 100%)',
       },
       fontFamily: {
-        display: ['Cormorant Garamond', 'Georgia', 'serif'],
-        script: ['Great Vibes', 'cursive'],
-        body: ['Manrope', 'sans-serif'],
+        // Baloo Bhai 2 is the bold, rounded Gujarati display face — the closest
+        // Google Font match to the reference card's festive hand-lettered titles
+        // ("શુભ વિવાહ", "સપ્તપદી ઉત્સવ"). Latin fallbacks stay so the odd stray
+        // Latin glyph (digits, ✦) still renders something reasonable.
+        display: ['Baloo Bhai 2', 'Noto Serif Gujarati', 'Cormorant Garamond', 'Georgia', 'serif'],
+        script: ['Baloo Bhai 2', 'Noto Serif Gujarati', 'Great Vibes', 'cursive'],
+        body: ['Manrope', 'Noto Serif Gujarati', 'sans-serif'],
       },
     },
   },

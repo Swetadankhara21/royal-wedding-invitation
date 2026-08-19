@@ -1,14 +1,25 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useIsMobile } from '@/hooks/use-is-mobile';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
 export function FlowerRain({ count = 16 }: { count?: number }) {
+  const isMobile = useIsMobile();
+  const reducedMotion = useReducedMotion();
+
+  if (reducedMotion) {
+    return null;
+  }
+
+  const effectiveCount = isMobile ? Math.ceil(count / 2) : count;
+
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {Array.from({ length: count }).map((_, index) => (
+      {Array.from({ length: effectiveCount }).map((_, index) => (
         <motion.div
           key={index}
-          className="absolute h-4 w-4 rounded-full bg-gradient-to-br from-gold via-white/90 to-maroon/30 blur-[1px]"
+          className="absolute h-4 w-4 rounded-full bg-gradient-to-br from-maroon via-gold to-rose/50 blur-[1px]"
           style={{
             left: `${(index * 11 + 4) % 100}%`,
             top: '-5%',
