@@ -102,18 +102,23 @@ export function IntroSection({ data, onNext, ref }: IntroSectionProps) {
                 </div>
               </div>
 
-              <div className="mt-5 space-y-2 border-t border-maroon/15 pt-4">
+              <div className="mt-5 border-t border-maroon/15 pt-4">
                 <p className="text-[0.62rem] uppercase tracking-[0.02em] text-maroon">આશીર્વાદ સહ</p>
-                <p className="text-sm leading-7 text-ink-light">{data.family.brideFather}</p>
-                <p className="pt-1 text-[0.62rem] uppercase tracking-[0.02em] text-maroon/80">કાકાશ્રી</p>
-                <div className="space-y-1">
+                <p className="mt-1 text-sm leading-7 text-ink-light">{data.family.brideFather}</p>
+
+                <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {data.family.elders.map((elder) => (
-                    <p key={elder} className="text-sm leading-6 text-ink-light/75">
-                      {elder}
-                    </p>
+                    <div
+                      key={elder}
+                      className="flex items-center gap-2 rounded-full border border-gold/25 bg-white/45 px-3 py-1.5"
+                    >
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                      <p className="text-[0.78rem] leading-5 text-ink-light/85">{elder}</p>
+                    </div>
                   ))}
                 </div>
-                <p className="pt-1 text-sm leading-7 text-ink-light/75">તથા સમસ્ત {data.family.name}</p>
+
+                <p className="mt-4 text-sm leading-7 text-ink-light/75">તથા સમસ્ત {data.family.name}</p>
               </div>
 
               <div className="mt-4 flex items-center justify-between text-[0.6rem] uppercase tracking-[0.02em] text-maroon/70 sm:text-[0.62rem]">

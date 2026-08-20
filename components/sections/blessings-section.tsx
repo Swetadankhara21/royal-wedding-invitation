@@ -26,25 +26,25 @@ export function BlessingsSection({ data, onNext, ref }: BlessingsSectionProps) {
           subtitle="આ પરિવારને માર્ગદર્શન આપતા અને આગળના માર્ગને ઉજાળતા આશીર્વાદને ભાવભીની વંદના."
         />
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5">
           {data.blessings.map((blessing, index) => (
             <motion.article
               key={blessing.title}
-              className="glass-panel gold-border overflow-hidden rounded-[1.75rem] shadow-royal sm:rounded-[2rem]"
+              className="glass-panel gold-border overflow-hidden rounded-[1.25rem] shadow-royal sm:rounded-[2rem]"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.7, delay: index * 0.1 }}
             >
-              <div className="relative h-64 sm:h-80">
-                <FallbackImage sources={blessing.image} alt={blessing.title} fill sizes="(max-width: 768px) 100vw, 50vw" priority={index === 0} />
+              <div className="relative h-40 sm:h-64 md:h-80">
+                <FallbackImage sources={blessing.image} alt={blessing.title} fill sizes="(max-width: 768px) 50vw, 50vw" priority={index === 0} />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <p className="font-script text-3xl text-gold sm:text-4xl">{blessing.title}</p>
+                <div className="absolute inset-x-0 bottom-0 p-2 sm:p-5">
+                  <p className="font-script text-lg text-gold sm:text-3xl md:text-4xl">{blessing.title}</p>
                 </div>
               </div>
-              <div className="p-5 sm:p-6">
-                <p className="text-sm leading-7 text-ink-light/80">{blessing.message}</p>
+              <div className="p-2.5 sm:p-6">
+                <p className="text-[0.68rem] leading-5 text-ink-light/80 sm:text-sm sm:leading-7">{blessing.message}</p>
               </div>
             </motion.article>
           ))}

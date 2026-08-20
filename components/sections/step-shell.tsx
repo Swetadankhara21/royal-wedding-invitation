@@ -29,7 +29,11 @@ export function StepShell({ id, className, pattern = true, paddingY = 'default',
       id={id}
       ref={ref}
       className={cn(
-        'scroll-snap-section relative min-h-[100svh] overflow-hidden px-4 sm:px-6 lg:px-10',
+        // flex + justify-center: when a section's content is shorter than the full
+        // viewport (min-h-[100svh]), center it instead of top-aligning it and
+        // leaving a dead gap below — decorative children stay unaffected since
+        // they're all `absolute`, which flexbox excludes from layout.
+        'scroll-snap-section relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 sm:px-6 lg:px-10',
         paddingYClasses[paddingY],
         className,
       )}

@@ -8,7 +8,6 @@ import type { WeddingData } from '@/data/wedding';
 import { SectionHeading } from '@/components/shared/section-heading';
 import { StepShell } from '@/components/sections/step-shell';
 import { FlowerRain } from '@/components/shared/flower-rain';
-import { FallbackImage } from '@/components/shared/fallback-image';
 import { mergeRefs } from '@/utils/merge-refs';
 
 type TimelineSectionProps = {
@@ -83,16 +82,7 @@ function TimelineCard({ item, index }: { item: WeddingData['timeline'][number]; 
         <Icon className="h-5 w-5" />
       </div>
       <div className="overflow-hidden rounded-[1.75rem] border border-maroon/12 bg-[linear-gradient(180deg,_rgba(255,255,255,0.65),_rgba(241,245,236,0.4))] p-4 shadow-royal backdrop-blur-md sm:rounded-[2rem] sm:p-5">
-        <div className="relative h-44 overflow-hidden rounded-[1.35rem] border border-gold/20 sm:h-56">
-          <FallbackImage
-            sources={item.image}
-            alt={item.name}
-            fill
-            sizes="(max-width: 768px) 100vw, 60vw"
-            fitClassName="object-cover"
-          />
-        </div>
-        <div className="mt-4 rounded-[1.35rem] border border-gold/20 bg-[linear-gradient(135deg,_rgba(44,89,69,0.92),_rgba(20,48,42,0.96))] p-4 sm:p-6">
+        <div className="rounded-[1.35rem] border border-gold/20 bg-[linear-gradient(135deg,_rgba(44,89,69,0.92),_rgba(20,48,42,0.96))] p-4 sm:p-6">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full border border-gold/30 bg-gold/10 px-4 py-1 text-[0.7rem] uppercase tracking-[0.02em] text-gold">
               પ્રસંગ {String(index + 1).padStart(2, '0')}

@@ -174,7 +174,6 @@ export default function Page() {
         <MusicPlayer
           tracks={weddingData.music.tracks}
           activeTrackId={sectionIds[activeStep]}
-          activeSectionLabel={steps[activeStep]?.title ?? 'આશીર્વાદ'}
           autoStartToken={musicToken}
         />
       ) : null}

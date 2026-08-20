@@ -3,14 +3,16 @@
 import type { Ref } from 'react';
 import Confetti from 'react-confetti';
 import { motion } from 'framer-motion';
-import { Download, MessageCircle, Phone, Share2, Sparkles, Flame, FlameKindling } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Download, MessageCircle, Phone, Share2, Sparkles, Flame, FlameKindling, Loader2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import type { WeddingData } from '@/data/wedding';
 import { PeacockMotif } from '@/components/shared/peacock-motif';
+import { PrintableInvitation } from '@/components/shared/printable-invitation';
 import { SectionHeading } from '@/components/shared/section-heading';
 import { StepShell } from '@/components/sections/step-shell';
-import { downloadInvitationSvg } from '@/utils/save-invitation';
+import { downloadInvitationPdf } from '@/utils/save-invitation';
 import { telLink, whatsappLink } from '@/utils/links';
+import { cn } from '@/utils/class-name';
 import { useMounted } from '@/hooks/use-mounted';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
@@ -24,6 +26,8 @@ export function ThankYouSection({ data, isActive = false, ref }: ThankYouSection
   const mounted = useMounted();
   const reducedMotion = useReducedMotion();
   const [size, setSize] = useState({ width: 1200, height: 900 });
+  const [savingInvitation, setSavingInvitation] = useState(false);
+  const printCardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const update = () => setSize({ width: window.innerWidth, height: window.innerHeight });
@@ -32,7 +36,20 @@ export function ThankYouSection({ data, isActive = false, ref }: ThankYouSection
     return () => window.removeEventListener('resize', update);
   }, []);
 
-  const saveInvitation = () => downloadInvitationSvg(data);
+  const saveInvitation = async () => {
+    if (savingInvitation) {
+      return;
+    }
+    setSavingInvitation(true);
+    try {
+      const filenameBase = `${data.couple.brideName}-${data.couple.groomName}-invitation`
+        .normalize('NFC')
+        .replace(/\s+/g, '-');
+      await downloadInvitationPdf(printCardRef, filenameBase);
+    } finally {
+      setSavingInvitation(false);
+    }
+  };
 
   const shareInvitation = async () => {
     const shareData = {
@@ -130,7 +147,13 @@ export function ThankYouSection({ data, isActive = false, ref }: ThankYouSection
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { id: 'save', label: 'નિમંત્રણ સેવ કરો', icon: Download, onClick: saveInvitation },
+                {
+                  id: 'save',
+                  label: savingInvitation ? 'PDF બની રહ્યું છે...' : 'નિમંત્રણ સેવ કરો',
+                  icon: savingInvitation ? Loader2 : Download,
+                  spin: savingInvitation,
+                  onClick: saveInvitation,
+                },
                 { id: 'share', label: 'નિમંત્રણ શેર કરો', icon: Share2, onClick: shareInvitation },
                 { id: 'call', label: 'પરિવારને કૉલ કરો', icon: Phone, href: telLink(data.family.phoneNumber) },
                 { id: 'whatsapp', label: 'વોટ્સએપ', icon: MessageCircle, href: whatsappLink(data.family.whatsappNumber, `${data.couple.brideName} અને ${data.couple.groomName} લગ્ન નિમંત્રણ`) },
@@ -149,8 +172,8 @@ export function ThankYouSection({ data, isActive = false, ref }: ThankYouSection
                 }
 
                 return (
-                  <button key={action.id} type="button" onClick={action.onClick} className={baseClass}>
-                    <Icon className="h-4 w-4 text-gold" />
+                  <button key={action.id} type="button" onClick={action.onClick} disabled={action.id === 'save' && savingInvitation} className={baseClass}>
+                    <Icon className={cn('h-4 w-4 text-gold', 'spin' in action && action.spin ? 'animate-spin' : '')} />
                     {action.label}
                   </button>
                 );
@@ -158,6 +181,13 @@ export function ThankYouSection({ data, isActive = false, ref }: ThankYouSection
             </div>
           </motion.div>
         </div>
+      </div>
+
+      {/* Off-screen source element for the downloadable PDF — never shown, only rasterized.
+          Positioned off-screen rather than opacity:0/visibility:hidden/display:none, all of
+          which would make html2canvas capture a blank frame instead of the real content. */}
+      <div className="pointer-events-none fixed left-0 top-0 -z-50 -translate-x-[9999px]" aria-hidden="true">
+        <PrintableInvitation data={data} ref={printCardRef} />
       </div>
     </StepShell>
   );
